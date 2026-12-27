@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>PC Stock Manager — 100% Offline (සිංහල / English)</title>
+  <title>PC Stock & POS Manager — 100% Offline (සිංහල / English)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -53,177 +53,68 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      min-height: 100vh;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.2s, color 0.2s;
+      background: var(--bg); color: var(--text); line-height: 1.45; min-height: 100vh;
+      -webkit-tap-highlight-color: transparent; transition: background 0.2s, color 0.2s;
     }
-
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: transparent; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
 
     /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      flex-wrap: wrap;
-    }
-
+    .header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
     .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--brand);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
+    .brand-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .brand-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .offline-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 600;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
+    .offline-pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 600; background: var(--emerald-soft); color: var(--emerald); }
     .offline-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
-
     .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    /* Language Switcher */
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
-    }
-    .lang-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-    .lang-btn.active {
-      background: var(--brand);
-      color: #ffffff;
-    }
+    .lang-switch { display: inline-flex; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 2px; }
+    .lang-btn { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--text-muted); transition: all 0.15s; white-space: nowrap; }
+    .lang-btn.active { background: var(--brand); color: #fff; }
 
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s;
-    }
+    .icon-btn { width: 36px; height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; }
     .icon-btn:hover { background: var(--surface-alt); }
 
-    .btn-primary {
+    .btn-primary, .btn-secondary, .btn-danger, .btn-emerald {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 14px; border-radius: var(--radius-sm);
-      background: var(--brand); color: #ffffff; font-size: 13px; font-weight: 600;
+      padding: 8px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
       white-space: nowrap; transition: background 0.15s;
     }
-    .btn-primary:hover { background: var(--brand-hover); }
-
-    .btn-secondary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 14px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 13px; font-weight: 500; white-space: nowrap; transition: background 0.15s;
-    }
-    .btn-secondary:hover { background: var(--surface-alt); }
-
-    .btn-danger {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 14px; border-radius: var(--radius-sm);
-      background: var(--rose); color: #ffffff; font-size: 13px; font-weight: 600;
-    }
-
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
+    .btn-secondary { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 500; }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger { background: var(--rose); color: #fff; }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
     .btn-danger-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 12px; border-radius: var(--radius-sm);
-      border: 1px solid rgba(225, 29, 72, 0.35); color: var(--rose);
-      font-size: 12px; font-weight: 600;
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid rgba(225, 29, 72, 0.35); color: var(--rose); font-size: 12px; font-weight: 600;
     }
     .btn-danger-outline:hover { background: var(--rose-soft); }
-
-    .btn-emerald {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 14px; border-radius: var(--radius-sm);
-      background: #059669; color: #ffffff; font-size: 13px; font-weight: 600;
-    }
 
     /* Tabs */
     .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
-
-    .nav-tab {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 13px; border-radius: var(--radius-sm);
-      font-size: 13px; font-weight: 500; color: var(--text-muted);
-      white-space: nowrap; transition: all 0.15s;
-    }
+    .nav-tab { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; color: var(--text-muted); white-space: nowrap; transition: all 0.15s; }
     .nav-tab:hover { background: var(--surface-alt); color: var(--text); }
-    .nav-tab.active { background: var(--brand); color: #ffffff; }
-
-    .count-badge {
-      padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      background: rgba(148, 163, 184, 0.25); color: inherit;
-    }
+    .nav-tab.active { background: var(--brand); color: #fff; }
+    .count-badge { padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(148, 163, 184, 0.25); color: inherit; }
     .nav-tab.active .count-badge { background: rgba(255, 255, 255, 0.22); }
 
     main { padding: 18px 0 40px; }
     .hidden { display: none !important; }
     .stack { display: flex; flex-direction: column; gap: 16px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
     .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
     .link-btn { font-size: 12px; font-weight: 600; color: var(--brand); }
@@ -246,19 +137,46 @@
     #categoryCanvas { width: 100%; height: 100%; display: block; }
 
     .alert-list { display: flex; flex-direction: column; gap: 8px; max-height: 245px; overflow-y: auto; }
-    .alert-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 12px;
-      background: var(--surface-alt); border: 1px solid var(--border);
-    }
+    .alert-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
     .alert-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .alert-meta { font-size: 11px; color: var(--text-muted); }
 
+    /* Badges */
     .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
     .badge-in { background: var(--emerald-soft); color: var(--emerald); }
     .badge-low { background: var(--amber-soft); color: var(--amber); }
     .badge-out { background: var(--rose-soft); color: var(--rose); }
     .badge-neutral { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* POS Layout */
+    .sub-tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 4px; }
+    .sub-tab { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .sub-tab.active { background: var(--brand); color: #fff; }
+
+    .pos-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 960px) { .pos-grid { grid-template-columns: 1.35fr 1fr; } }
+
+    .pos-catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; max-height: 490px; overflow-y: auto; padding-right: 2px; margin-top: 12px; }
+    .pos-item {
+      text-align: left; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .pos-item:hover:not(:disabled) { border-color: var(--brand); transform: translateY(-1px); }
+    .pos-item-name { font-size: 13px; font-weight: 600; line-height: 1.3; }
+    .pos-item-meta { font-size: 11px; color: var(--text-muted); }
+    .pos-item-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pos-item-price { font-size: 14px; font-weight: 700; color: var(--brand); }
+
+    .cart-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; margin: 10px 0; }
+    .cart-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .cart-row-name { font-size: 12px; font-weight: 600; }
+    .cart-row-sub { font-size: 11px; color: var(--text-muted); }
+    .cart-totals { border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .tot-line { display: flex; justify-content: space-between; align-items: center; }
+    .tot-grand { font-size: 18px; font-weight: 700; color: var(--brand); padding-top: 6px; border-top: 1px solid var(--border); }
+    .pos-cust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 
     /* Filters */
     .filter-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -275,17 +193,13 @@
     .search-wrap { position: relative; }
     .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
     .search-wrap .input { padding-left: 36px; }
-
     .filter-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
 
     /* Table */
     .table-card { padding: 0; overflow: hidden; display: none; }
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    thead tr {
-      background: var(--surface-alt); border-bottom: 1px solid var(--border);
-      font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted);
-    }
+    thead tr { background: var(--surface-alt); border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
     th, td { padding: 12px 14px; }
     tbody tr { border-bottom: 1px solid var(--border); }
     tbody tr:last-child { border-bottom: none; }
@@ -293,15 +207,11 @@
     .text-right { text-align: right; }
     .text-center { text-align: center; }
 
-    .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
-    .qty-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); font-weight: 700; font-size: 14px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 5px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
     .qty-btn:hover { background: var(--surface-alt); }
     .qty-btn.plus { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .qty-num { min-width: 26px; text-align: center; font-weight: 700; font-size: 14px; }
+    .qty-num { min-width: 24px; text-align: center; font-weight: 700; font-size: 13px; }
 
     .act-btn { padding: 6px; border-radius: 8px; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
     .act-btn:hover { background: var(--surface-alt); color: var(--brand); }
@@ -310,27 +220,22 @@
     /* Mobile Cards */
     .mobile-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 780px) { .table-card { display: block; } .mobile-cards { display: none; } }
-
     .m-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .m-card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--surface-alt); border-radius: 12px; padding: 10px; margin: 12px 0; font-size: 12px; }
     .m-stat-lbl { font-size: 10px; color: var(--text-muted); display: block; }
     .m-card-foot { display: flex; justify-content: space-between; align-items: center; }
 
-    /* Logs */
     .log-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
     .log-row:last-child { border-bottom: none; }
-
-    /* Tools */
     .tools-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 760px) { .tools-grid { grid-template-columns: 1fr 1fr; } }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-
-    .empty { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 13px; }
+    .empty { text-align: center; padding: 34px 20px; color: var(--text-muted); font-size: 13px; }
 
     /* Modals */
     .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { width: 100%; max-width: 620px; max-height: 90vh; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
-    .modal-box.small { max-width: 400px; }
+    .modal-box.small { max-width: 420px; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); }
     .modal-title { font-size: 16px; font-weight: 700; }
     .modal-body { padding: 18px; overflow-y: auto; }
@@ -341,39 +246,38 @@
     .sku-row { display: flex; gap: 6px; }
     .margin-hint { font-size: 11px; margin-top: 4px; color: var(--text-muted); }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--border); }
-
     .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--surface-alt); border-radius: 12px; padding: 14px; font-size: 12px; margin: 12px 0; }
     .detail-lbl { color: var(--text-muted); display: block; font-size: 11px; }
 
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 80;
-      background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 12px;
-      font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg);
-      display: flex; align-items: center; gap: 8px;
-    }
-    html.dark .toast { background: #f1f5f9; color: #0f172a; }
+    /* Receipt */
+    .receipt-box { border: 1px dashed var(--border); border-radius: 12px; padding: 16px; background: var(--surface-alt); font-size: 12px; }
+    .receipt-head { text-align: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    .receipt-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    .receipt-table th, .receipt-table td { padding: 6px 2px; border-bottom: 1px solid var(--border); font-size: 12px; }
 
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 80; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 8px; }
+    html.dark .toast { background: #f1f5f9; color: #0f172a; }
     .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .min-w-0 { min-width: 0; }
 
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
-      .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+      .modal-backdrop { position: static !important; background: none !important; padding: 0 !important; display: block !important; }
+      .modal-box { box-shadow: none !important; border: none !important; max-width: 100% !important; max-height: none !important; }
+      .receipt-box { background: #fff !important; border: 1px solid #000 !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header class="header no-print">
     <div class="container">
       <div class="header-top">
         <div class="brand-group">
           <div class="brand-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-              <rect x="9" y="9" width="6" height="6"></rect>
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect>
               <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
             </svg>
           </div>
@@ -387,16 +291,13 @@
         </div>
 
         <div class="header-actions">
-          <!-- Language Toggle -->
           <div class="lang-switch" role="group" aria-label="Language Selector">
             <button type="button" id="langSiBtn" class="lang-btn">සිංහල</button>
             <button type="button" id="langEnBtn" class="lang-btn">EN</button>
           </div>
-
-          <button id="themeToggleBtn" type="button" class="icon-btn" title="Dark / Light Mode" aria-label="Dark / Light Mode"></button>
-
+          <button id="themeToggleBtn" type="button" class="icon-btn" title="Dark / Light Mode"></button>
           <button id="openAddModalBtn" type="button" class="btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
             <span id="txtAddNewBtn"></span>
           </button>
         </div>
@@ -406,6 +307,11 @@
         <button type="button" data-tab="dashboard" class="nav-tab active">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
           <span id="txtTabDashboard"></span>
+        </button>
+        <button type="button" data-tab="sales" class="nav-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span id="txtTabSales"></span>
+          <span id="navCartCount" class="count-badge">0</span>
         </button>
         <button type="button" data-tab="inventory" class="nav-tab">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"></path></svg>
@@ -424,30 +330,30 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container no-print">
     <!-- TAB 1: DASHBOARD -->
     <section id="view-dashboard" class="stack">
       <div class="kpi-grid">
         <div class="card">
           <div class="kpi-top">
-            <span id="txtKpiSkus" class="kpi-label"></span>
-            <span class="kpi-icon" style="background:var(--brand-soft);color:var(--brand);">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <span id="txtKpiTodaySales" class="kpi-label"></span>
+            <span class="kpi-icon" style="background:var(--emerald-soft);color:var(--emerald);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
             </span>
           </div>
-          <div id="kpiTotalSkus" class="kpi-val">0</div>
-          <div id="txtKpiSkusSub" class="kpi-foot"></div>
+          <div id="kpiTodaySales" class="kpi-val money" style="color:var(--emerald);">Rs. 0</div>
+          <div id="kpiTodayProfit" class="kpi-foot"></div>
         </div>
 
         <div class="card">
           <div class="kpi-top">
             <span id="txtKpiUnits" class="kpi-label"></span>
-            <span class="kpi-icon" style="background:var(--emerald-soft);color:var(--emerald);">
+            <span class="kpi-icon" style="background:var(--brand-soft);color:var(--brand);">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"></path><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path></svg>
             </span>
           </div>
           <div id="kpiTotalUnits" class="kpi-val">0</div>
-          <div id="txtKpiUnitsSub" class="kpi-foot"></div>
+          <div id="kpiSkusFoot" class="kpi-foot"></div>
         </div>
 
         <div class="card">
@@ -480,6 +386,7 @@
               <div id="txtChartTitle" class="card-title"></div>
               <div id="txtChartSub" class="card-sub"></div>
             </div>
+            <button type="button" id="quickGoPosBtn" class="btn-emerald" style="font-size:12px;padding:6px 12px;"></button>
           </div>
           <div class="chart-wrap"><canvas id="categoryCanvas"></canvas></div>
         </div>
@@ -502,7 +409,96 @@
       </div>
     </section>
 
-    <!-- TAB 2: INVENTORY -->
+    <!-- TAB 2: SALES / POS BILLING -->
+    <section id="view-sales" class="hidden stack">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div class="sub-tabs">
+          <button type="button" id="subPosBtn" class="sub-tab active"></button>
+          <button type="button" id="subHistoryBtn" class="sub-tab"></button>
+        </div>
+        <div id="salesSummaryBadge" class="badge badge-in" style="font-size:12px;padding:5px 12px;"></div>
+      </div>
+
+      <!-- POS Terminal -->
+      <div id="salesPosPane" class="pos-grid">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div id="txtPosCatalogTitle" class="card-title"></div>
+            <span id="txtPosAutoDeductHint" class="badge badge-neutral"></span>
+          </div>
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input id="posSearchInput" type="text" class="input" />
+          </div>
+          <div id="posCatalogGrid" class="pos-catalog"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div id="txtCurrentBillTitle" class="card-title"></div>
+            <button type="button" id="clearCartBtn" class="link-btn" style="color:var(--rose);"></button>
+          </div>
+
+          <div class="pos-cust-grid">
+            <input id="billCustomerName" type="text" class="input" style="padding:7px 10px;font-size:12px;" />
+            <input id="billCustomerPhone" type="text" class="input" style="padding:7px 10px;font-size:12px;" />
+          </div>
+
+          <div id="cartItemsList" class="cart-list"></div>
+
+          <div class="pos-cust-grid" style="margin-top:6px;">
+            <div>
+              <label id="lblBillPayment" style="font-size:11px;font-weight:600;display:block;margin-bottom:3px;color:var(--text-muted);"></label>
+              <select id="billPaymentMethod" class="select" style="padding:7px 10px;font-size:12px;">
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+            <div>
+              <label id="lblBillDiscount" style="font-size:11px;font-weight:600;display:block;margin-bottom:3px;color:var(--text-muted);"></label>
+              <input id="billDiscount" type="number" min="0" value="0" class="input" style="padding:7px 10px;font-size:12px;" />
+            </div>
+          </div>
+
+          <div class="cart-totals">
+            <div class="tot-line"><span id="lblSubtotal" style="color:var(--text-muted);"></span><span id="billSubtotal">Rs. 0</span></div>
+            <div class="tot-line"><span id="lblEstProfit" style="color:var(--text-muted);"></span><span id="billEstProfit" style="color:var(--emerald);font-weight:600;">Rs. 0</span></div>
+            <div class="tot-line tot-grand"><span id="lblGrandTotal"></span><span id="billGrandTotal">Rs. 0</span></div>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+            <input id="billCashGiven" type="number" min="0" class="input" style="flex:1;" />
+            <div style="text-align:right;min-width:110px;">
+              <div id="lblChange" style="font-size:10px;color:var(--text-muted);"></div>
+              <div id="billChange" style="font-size:14px;font-weight:700;">Rs. 0</div>
+            </div>
+          </div>
+
+          <button type="button" id="completeSaleBtn" class="btn-emerald" style="width:100%;margin-top:12px;padding:11px 16px;font-size:14px;"></button>
+        </div>
+      </div>
+
+      <!-- Sales History -->
+      <div id="salesHistoryPane" class="hidden stack">
+        <div class="kpi-grid">
+          <div class="card"><div class="kpi-label" id="lblHistTodaySales"></div><div id="histTodaySales" class="kpi-val money" style="color:var(--emerald);margin-top:4px;">Rs. 0</div></div>
+          <div class="card"><div class="kpi-label" id="lblHistTodayProfit"></div><div id="histTodayProfit" class="kpi-val money" style="margin-top:4px;">Rs. 0</div></div>
+          <div class="card"><div class="kpi-label" id="lblHistTodayBills"></div><div id="histTodayBills" class="kpi-val" style="margin-top:4px;">0</div></div>
+          <div class="card"><div class="kpi-label" id="lblHistAllTime"></div><div id="histAllTime" class="kpi-val money" style="color:var(--brand);margin-top:4px;">Rs. 0</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div id="txtSalesHistoryTitle" class="card-title"></div>
+            <button type="button" id="exportSalesCsvTopBtn" class="btn-secondary" style="font-size:12px;padding:6px 12px;"></button>
+          </div>
+          <div id="salesHistoryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INVENTORY -->
     <section id="view-inventory" class="hidden stack">
       <div class="card">
         <div class="filter-grid">
@@ -541,14 +537,13 @@
       </div>
 
       <div id="inventoryCardsContainer" class="mobile-cards"></div>
-
       <div id="inventoryEmptyState" class="card empty hidden">
         <p id="txtEmptyTitle" style="font-weight:600;color:var(--text);"></p>
         <p id="txtEmptySub" style="font-size:12px;margin-top:4px;"></p>
       </div>
     </section>
 
-    <!-- TAB 3: LOGS -->
+    <!-- TAB 4: LOGS -->
     <section id="view-logs" class="hidden stack">
       <div class="card">
         <div class="card-header">
@@ -562,7 +557,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: BACKUP / CSV -->
+    <!-- TAB 5: BACKUP / CSV -->
     <section id="view-tools" class="hidden stack">
       <div class="tools-grid">
         <div class="card">
@@ -570,6 +565,7 @@
           <div id="txtExportSub" class="card-sub"></div>
           <div class="btn-row">
             <button type="button" id="exportCsvBtn" class="btn-emerald"></button>
+            <button type="button" id="exportSalesCsvBtn" class="btn-secondary"></button>
             <button type="button" id="exportJsonBtn" class="btn-secondary"></button>
           </div>
         </div>
@@ -600,14 +596,12 @@
     </section>
   </main>
 
-  <!-- MODAL: ADD / EDIT -->
-  <div id="itemModal" class="modal-backdrop hidden">
+  <!-- MODAL: ADD / EDIT ITEM -->
+  <div id="itemModal" class="modal-backdrop hidden no-print">
     <div class="modal-box">
       <div class="modal-head">
         <div id="modalTitle" class="modal-title"></div>
-        <button type="button" id="closeItemModalBtn" class="act-btn" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-        </button>
+        <button type="button" id="closeItemModalBtn" class="act-btn">✕</button>
       </div>
       <form id="itemForm" class="modal-body">
         <input type="hidden" id="editItemId" />
@@ -616,7 +610,6 @@
             <label for="itemName"><span id="lblName"></span> <span class="req">*</span></label>
             <input id="itemName" type="text" required class="input" placeholder="Sample 1" />
           </div>
-
           <div class="field">
             <label for="itemSku"><span id="lblSku"></span> <span class="req">*</span></label>
             <div class="sku-row">
@@ -624,59 +617,48 @@
               <button type="button" id="genSkuBtn" class="btn-secondary" style="padding:8px 10px;">Auto</button>
             </div>
           </div>
-
           <div class="field">
             <label for="itemCategory"><span id="lblCategory"></span> <span class="req">*</span></label>
             <select id="itemCategory" required class="select"></select>
           </div>
-
           <div class="field">
             <label for="itemBrand" id="lblBrand"></label>
             <input id="itemBrand" type="text" class="input" />
           </div>
-
           <div class="field">
             <label for="itemSerial" id="lblSerial"></label>
             <input id="itemSerial" type="text" class="input" />
           </div>
-
           <div class="field">
             <label for="itemCost"><span id="lblCost"></span> <span class="req">*</span></label>
             <input id="itemCost" type="number" min="0" step="0.01" required class="input" placeholder="0" />
           </div>
-
           <div class="field">
             <label for="itemPrice"><span id="lblPrice"></span> <span class="req">*</span></label>
             <input id="itemPrice" type="number" min="0" step="0.01" required class="input" placeholder="0" />
             <div id="marginPreview" class="margin-hint"></div>
           </div>
-
           <div class="field">
             <label for="itemQty"><span id="lblQty"></span> <span class="req">*</span></label>
             <input id="itemQty" type="number" min="0" step="1" required class="input" placeholder="0" />
           </div>
-
           <div class="field">
             <label for="itemMinStock" id="lblMinStock"></label>
             <input id="itemMinStock" type="number" min="0" step="1" class="input" value="3" />
           </div>
-
           <div class="field">
             <label for="itemWarranty" id="lblWarranty"></label>
             <select id="itemWarranty" class="select"></select>
           </div>
-
           <div class="field">
             <label for="itemSupplier" id="lblSupplier"></label>
             <input id="itemSupplier" type="text" class="input" />
           </div>
-
           <div class="field span-2">
             <label for="itemNotes" id="lblNotes"></label>
             <textarea id="itemNotes" rows="2" class="textarea"></textarea>
           </div>
         </div>
-
         <div class="modal-foot">
           <button type="button" id="cancelItemModalBtn" class="btn-secondary"></button>
           <button type="submit" id="saveItemBtn" class="btn-primary"></button>
@@ -685,21 +667,36 @@
     </div>
   </div>
 
-  <!-- MODAL: DETAILS & STOCK ADJUST -->
-  <div id="detailModal" class="modal-backdrop hidden">
+  <!-- MODAL: ITEM DETAILS -->
+  <div id="detailModal" class="modal-backdrop hidden no-print">
     <div class="modal-box small" style="max-width:480px;">
       <div class="modal-head">
         <div id="detailTitle" class="modal-title truncate"></div>
-        <button type="button" id="closeDetailModalBtn" class="act-btn" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-        </button>
+        <button type="button" id="closeDetailModalBtn" class="act-btn">✕</button>
       </div>
       <div id="detailBody" class="modal-body"></div>
     </div>
   </div>
 
+  <!-- MODAL: RECEIPT / PRINT BILL -->
+  <div id="receiptModal" class="modal-backdrop hidden">
+    <div class="modal-box small" style="max-width:440px;">
+      <div class="modal-head no-print">
+        <div id="receiptModalTitle" class="modal-title"></div>
+        <button type="button" id="closeReceiptModalBtn" class="act-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="receiptContent" class="receipt-box"></div>
+        <div class="modal-foot no-print">
+          <button type="button" id="receiptCloseBtn" class="btn-secondary"></button>
+          <button type="button" id="receiptPrintBtn" class="btn-primary"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: CONFIRM -->
-  <div id="confirmModal" class="modal-backdrop hidden" style="z-index:70;">
+  <div id="confirmModal" class="modal-backdrop hidden no-print" style="z-index:70;">
     <div class="modal-box small">
       <div class="modal-body">
         <div id="confirmTitle" style="font-size:15px;font-weight:700;margin-bottom:6px;"></div>
@@ -712,33 +709,36 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"><span id="toastText"></span></div>
+  <div id="toast" class="toast hidden no-print"><span id="toastText"></span></div>
 
   <script>
     const STORAGE_KEY_ITEMS = 'pc_shop_desktop_items_v1';
     const STORAGE_KEY_LOGS = 'pc_shop_desktop_logs_v1';
+    const STORAGE_KEY_SALES = 'pc_shop_desktop_sales_v1';
     const STORAGE_KEY_THEME = 'pc_shop_desktop_theme_v1';
     const STORAGE_KEY_LANG = 'pc_shop_desktop_lang_v1';
 
     const I18N = {
       si: {
-        appTitle: 'PC තොග කළමනාකරණය',
+        appTitle: 'PC තොග සහ විකුණුම් පද්ධතිය',
         appSub: 'පරිගණක උපාංග අලෙවි සැල',
         addNew: 'නව උපාංගයක්',
         tabDashboard: 'ප්‍රධාන දැක්ම',
-        tabInventory: 'උපාංග ලැයිස්තුව',
+        tabSales: 'විකුණුම් (POS)',
+        tabInventory: 'තොග ලැයිස්තුව',
         tabLogs: 'තොග චලන',
         tabTools: 'Backup / CSV',
-        kpiSkus: 'මුළු උපාංග වර්ග',
-        kpiSkusSub: 'ලියාපදිංචි SKUs ගණන',
+        kpiTodaySales: 'අද විකුණුම්',
+        kpiTodayProfit: 'අද ලාභය',
+        kpiSkusSub: 'ලියාපදිංචි SKUs',
         kpiUnits: 'මුළු තොග ප්‍රමාණය',
-        kpiUnitsSub: 'දැනට ගබඩාවේ ඇති ඒකක',
         kpiVal: 'තොග වටිනාකම',
         kpiSellVal: 'විකුණුම් වටිනාකම',
         kpiLow: 'අඩු තොග අනතුරු',
         kpiOutSub: 'අවසන් වූ උපාංග',
         chartTitle: 'වර්ගය අනුව තොග වටිනාකම (LKR)',
-        chartSub: 'මිලදී ගත් වටිනාකම අනුව (Offline ප්‍රස්ථාරය)',
+        chartSub: 'මිලදී ගත් වටිනාකම අනුව',
+        quickPos: '+ අලුත් බිලක්',
         alertsTitle: 'ඉක්මනින් ඇණවුම් කළ යුතුයි',
         viewAll: 'සියල්ල',
         allSufficient: 'සියලු උපාංගවල තොග ප්‍රමාණවත්!',
@@ -746,6 +746,41 @@
         recentLogsTitle: 'මෑත කාලීන තොග චලන',
         seeMore: 'වැඩිදුර බලන්න',
         noLogs: 'තවම තොග චලන සටහන් නැත.',
+        subPos: 'නව බිලක් (New Bill)',
+        subHistory: 'විකුණුම් ඉතිහාසය',
+        posCatalogTitle: 'උපාංග තෝරන්න',
+        posAutoDeduct: 'විකුණද්දී තොගය auto අඩුවේ',
+        posSearchPh: 'නම, SKU, Brand සොයන්න...',
+        currentBillTitle: 'වත්මන් බිල',
+        clearCart: 'හිස් කරන්න',
+        custNamePh: 'පාරිභෝගික නම (Optional)',
+        custPhonePh: 'දුරකථන අංකය (Optional)',
+        cartEmpty: 'බිලට එකතු කිරීමට වම් පැත්තෙන් උපාංගයක් click කරන්න.',
+        lblPayment: 'ගෙවීම් ක්‍රමය',
+        lblDiscount: 'වට්ටම (Rs.)',
+        lblSubtotal: 'එකතුව (Subtotal)',
+        lblEstProfit: 'ඇස්තමේන්තු ලාභය',
+        lblGrandTotal: 'මුළු මුදල',
+        cashGivenPh: 'ලැබුණු මුදල (Rs.)',
+        lblChange: 'ඉතිරි මුදල',
+        completeSale: 'විකිණීම සම්පූර්ණ කරන්න',
+        histTodaySales: 'අද විකුණුම් එකතුව',
+        histTodayProfit: 'අද මුළු ලාභය',
+        histTodayBills: 'අද බිල් ගණන',
+        histAllTime: 'මුළු විකුණුම් (All Time)',
+        salesHistoryTitle: 'විකුණුම් බිල්පත් ඉතිහාසය',
+        noSalesYet: 'තවම කිසිදු විකිණීමක් සටහන් වී නැත.',
+        exportSalesCsv: 'විකුණුම් CSV',
+        receiptTitle: 'විකුණුම් බිල්පත',
+        printBill: 'Print කරන්න',
+        close: 'වසන්න',
+        cancelBillBtn: 'අවලංගු කර තොගය ආපසු එක් කරන්න',
+        cancelBillTitle: 'බිල අවලංගු කරන්න',
+        cancelBillMsg: (no) => `${no} බිල අවලංගු කර එහි උපාංග නැවත තොගයට එකතු කරන්නද?`,
+        toastSaleDone: (no) => `${no} බිල සුරැකුණා — තොගය auto අඩු විය!`,
+        toastNoStock: 'ප්‍රමාණවත් තොගයක් නොමැත!',
+        toastCartEmpty: 'බිලට උපාංග එකතු කර නැත!',
+        toastBillCancelled: 'බිල අවලංගු කර තොගය නැවත එක් කරන ලදී',
         searchPlaceholder: 'නම, SKU, Brand, Serial සොයන්න...',
         allCategories: 'සියලු වර්ග (Categories)',
         allStatuses: 'සියලු තොග තත්ත්වයන්',
@@ -758,22 +793,15 @@
         sortPriceDesc: 'විකුණුම් මිල (වැඩි → අඩු)',
         clearFilters: 'පෙරහන් ඉවත් කරන්න',
         showingCount: (n, t) => `උපාංග ${n} ක් පෙන්වයි (මුළු ${t})`,
-        thItem: 'උපාංගය / SKU',
-        thCat: 'වර්ගය',
-        thWarranty: 'වගකීම්',
-        thCost: 'මිලදී ගත්',
-        thPrice: 'විකුණුම්',
-        thQty: 'තොගය',
-        thStatus: 'තත්ත්වය',
-        thActions: 'ක්‍රියා',
+        thItem: 'උපාංගය / SKU', thCat: 'වර්ගය', thWarranty: 'වගකීම්', thCost: 'මිලදී ගත්', thPrice: 'විකුණුම්', thQty: 'තොගය', thStatus: 'තත්ත්වය', thActions: 'ක්‍රියා',
         emptyTitle: 'ගැළපෙන උපාංග කිසිවක් හමු නොවීය',
         emptySub: 'වෙනත් සෙවුම් පදයක් උත්සාහ කරන්න නැතහොත් නව උපාංගයක් එක් කරන්න.',
         logsTitle: 'තොග චලන වාර්තාව',
-        logsSub: 'තොග එක් කිරීම්, විකිණීම් සහ වෙනස් කිරීම් ස්වයංක්‍රීයව සටහන් වේ.',
+        logsSub: 'විකිණීම්, තොග එක් කිරීම් සහ වෙනස් කිරීම් ස්වයංක්‍රීයව සටහන් වේ.',
         clearLogs: 'වාර්තා මකන්න',
         exportTitle: 'දත්ත බාගත කරන්න (Export)',
         exportSub: 'Excel හෝ වෙනත් පරිගණකයකට මාරු කිරීමට සුරකින්න.',
-        exportCsv: 'CSV (Excel) බාගත කරන්න',
+        exportCsv: 'තොග CSV',
         exportJson: 'JSON Backup',
         importTitle: 'දත්ත ඇතුළත් කරන්න (Restore)',
         importSub: 'කලින් සුරැකි JSON Backup ගොනුවක් නැවත පූරණය කරන්න.',
@@ -785,41 +813,20 @@
         clearAll: 'සියලු දත්ත මකන්න',
         modalAdd: 'නව උපාංගයක් එක් කරන්න',
         modalEdit: 'උපාංගය සංස්කරණය කරන්න',
-        lblName: 'උපාංගයේ නම',
-        lblSku: 'SKU / කේතය',
-        lblCategory: 'වර්ගය (Category)',
-        lblBrand: 'Brand / Model',
-        lblSerial: 'Serial No / Batch',
-        lblCost: 'මිලදී ගත් මිල (Rs.)',
-        lblPrice: 'විකුණුම් මිල (Rs.)',
-        lblQty: 'දැනට ඇති ප්‍රමාණය',
-        lblMinStock: 'අවම තොග සීමාව (Alert)',
-        lblWarranty: 'වගකීම් කාලය (Warranty)',
-        lblSupplier: 'සැපයුම්කරු (Supplier)',
-        lblNotes: 'විස්තර / Specs / සටහන්',
-        phBrand: 'උදා: Kingston / Corsair',
-        phSerial: 'විකල්ප (Optional)',
-        phSupplier: 'උදා: Unity Plaza',
-        phNotes: 'උපාංගය පිළිබඳ විශේෂ විස්තර...',
-        profitLbl: 'ලාභය',
-        cancel: 'අවලංගු කරන්න',
-        save: 'සුරකින්න',
-        unitProfit: 'ඒකකයක ලාභය',
-        units: 'ඒකක',
-        stockAdjustTitle: 'තොග වෙනස් කිරීම (Stock In / Out)',
-        adjustReasonPh: 'හේතුව (උදා: Restock / Sale)',
-        stockInBtn: '+ එක් කරන්න',
-        stockOutBtn: '- අඩු කරන්න',
-        no: 'නැත',
-        yesProceed: 'ඔව්, ඉදිරියට යන්න',
-        confirmDelTitle: 'උපාංගය මකන්න',
-        confirmDelMsg: (name) => `"${name}" පද්ධතියෙන් ස්ථිරවම මකා දැමීමට ඔබට විශ්වාසද?`,
-        confirmClearLogsTitle: 'වාර්තා මකන්න',
-        confirmClearLogsMsg: 'සියලු තොග චලන වාර්තා මකා දැමීමට ඔබට විශ්වාසද?',
-        confirmSampleTitle: 'නියැදි දත්ත පූරණය',
-        confirmSampleMsg: 'දැනට ඇති දත්ත වෙනුවට නියැදි දත්ත පූරණය කරන්නද?',
-        confirmClearAllTitle: 'සියලු දත්ත මකන්න',
-        confirmClearAllMsg: 'සියලුම උපාංග සහ වාර්තා ස්ථිරවම මකා දැමීමට අවශ්‍යද?',
+        lblName: 'උපාංගයේ නම', lblSku: 'SKU / කේතය', lblCategory: 'වර්ගය (Category)', lblBrand: 'Brand / Model',
+        lblSerial: 'Serial No / Batch', lblCost: 'මිලදී ගත් මිල (Rs.)', lblPrice: 'විකුණුම් මිල (Rs.)',
+        lblQty: 'දැනට ඇති ප්‍රමාණය', lblMinStock: 'අවම තොග සීමාව (Alert)', lblWarranty: 'වගකීම් කාලය (Warranty)',
+        lblSupplier: 'සැපයුම්කරු (Supplier)', lblNotes: 'විස්තර / Specs / සටහන්',
+        phBrand: 'උදා: Kingston / Corsair', phSerial: 'විකල්ප', phSupplier: 'උදා: Unity Plaza', phNotes: 'උපාංගය පිළිබඳ විශේෂ විස්තර...',
+        profitLbl: 'ලාභය', cancel: 'අවලංගු කරන්න', save: 'සුරකින්න',
+        unitProfit: 'ඒකකයක ලාභය', units: 'ඒකක',
+        stockAdjustTitle: 'තොග වෙනස් කිරීම (Stock In / Out)', adjustReasonPh: 'හේතුව (උදා: Restock / Sale)',
+        stockInBtn: '+ එක් කරන්න', stockOutBtn: '- අඩු කරන්න',
+        no: 'නැත', yesProceed: 'ඔව්, ඉදිරියට යන්න',
+        confirmDelTitle: 'උපාංගය මකන්න', confirmDelMsg: (name) => `"${name}" පද්ධතියෙන් ස්ථිරවම මකා දැමීමට ඔබට විශ්වාසද?`,
+        confirmClearLogsTitle: 'වාර්තා මකන්න', confirmClearLogsMsg: 'සියලු තොග චලන වාර්තා මකා දැමීමට ඔබට විශ්වාසද?',
+        confirmSampleTitle: 'නියැදි දත්ත පූරණය', confirmSampleMsg: 'දැනට ඇති දත්ත වෙනුවට නියැදි දත්ත පූරණය කරන්නද?',
+        confirmClearAllTitle: 'සියලු දත්ත මකන්න', confirmClearAllMsg: 'සියලුම උපාංග, විකුණුම් සහ වාර්තා ස්ථිරවම මකා දැමීමට අවශ්‍යද?',
         toastBelowZero: 'තොග ප්‍රමාණය 0 ට වඩා අඩු කළ නොහැක',
         toastUpdated: 'උපාංගය යාවත්කාලීන කරන ලදී',
         toastAdded: 'නව උපාංගය සාර්ථකව එක් කරන ලදී',
@@ -832,14 +839,9 @@
         toastSampleLoaded: 'නියැදි දත්ත පූරණය කරන ලදී',
         toastAllCleared: 'සියලු දත්ත මකා දමන ලදී',
         noChartData: 'තොග දත්ත නොමැත',
-        noteQuickIn: 'ඉක්මන් තොග එක් කිරීම',
-        noteQuickOut: 'ඉක්මන් තොග අඩු කිරීම',
-        noteRestock: 'අඩු තොග නැවත පිරවීම',
-        noteEditQty: 'සංස්කරණය කිරීම මඟින් තොගය වෙනස් විය',
-        noteEdit: 'උපාංග විස්තර යාවත්කාලීන කරන ලදී',
-        noteNew: 'නව උපාංගයක් ලියාපදිංචි කරන ලදී',
-        noteDel: 'උපාංගය ඉවත් කරන ලදී',
-        stockLabel: 'තොගය',
+        noteQuickIn: 'ඉක්මන් තොග එක් කිරීම', noteQuickOut: 'ඉක්මන් තොග අඩු කිරීම', noteRestock: 'අඩු තොග නැවත පිරවීම',
+        noteEditQty: 'සංස්කරණය කිරීම මඟින් තොගය වෙනස් විය', noteEdit: 'උපාංග විස්තර යාවත්කාලීන කරන ලදී',
+        noteNew: 'නව උපාංගයක් ලියාපදිංචි කරන ලදී', noteDel: 'උපාංගය ඉවත් කරන ලදී', stockLabel: 'තොගය',
         warranties: [
           { v: 'No Warranty', si: 'වගකීම් නැත', en: 'No Warranty' },
           { v: '3 Months', si: 'මාස 3', en: '3 Months' },
@@ -852,23 +854,25 @@
         ]
       },
       en: {
-        appTitle: 'PC Stock Manager',
+        appTitle: 'PC Stock & POS Manager',
         appSub: 'Computer Parts & Accessories',
         addNew: 'Add Item',
         tabDashboard: 'Dashboard',
+        tabSales: 'Sales (POS)',
         tabInventory: 'Inventory',
         tabLogs: 'Stock Logs',
         tabTools: 'Backup / CSV',
-        kpiSkus: 'Total Products',
+        kpiTodaySales: "Today's Sales",
+        kpiTodayProfit: "Today's Profit",
         kpiSkusSub: 'Registered SKUs',
         kpiUnits: 'Total Units',
-        kpiUnitsSub: 'Items currently in stock',
         kpiVal: 'Inventory Value',
         kpiSellVal: 'Selling Value',
         kpiLow: 'Low Stock Alerts',
         kpiOutSub: 'Out of stock items',
         chartTitle: 'Stock Value by Category (LKR)',
-        chartSub: 'Based on cost price (Offline Canvas chart)',
+        chartSub: 'Based on cost price',
+        quickPos: '+ New Bill',
         alertsTitle: 'Reorder Soon',
         viewAll: 'View All',
         allSufficient: 'All items are well stocked!',
@@ -876,100 +880,84 @@
         recentLogsTitle: 'Recent Stock Movements',
         seeMore: 'See All',
         noLogs: 'No stock movements recorded yet.',
+        subPos: 'New Bill (POS)',
+        subHistory: 'Sales History',
+        posCatalogTitle: 'Select Items',
+        posAutoDeduct: 'Auto-deducts stock on sale',
+        posSearchPh: 'Search name, SKU, brand...',
+        currentBillTitle: 'Current Bill',
+        clearCart: 'Clear',
+        custNamePh: 'Customer Name (Optional)',
+        custPhonePh: 'Phone (Optional)',
+        cartEmpty: 'Click any item on the left to add it to this bill.',
+        lblPayment: 'Payment Method',
+        lblDiscount: 'Discount (Rs.)',
+        lblSubtotal: 'Subtotal',
+        lblEstProfit: 'Est. Profit',
+        lblGrandTotal: 'Grand Total',
+        cashGivenPh: 'Cash Received (Rs.)',
+        lblChange: 'Change / Balance',
+        completeSale: 'Complete Sale & Deduct Stock',
+        histTodaySales: "Today's Sales",
+        histTodayProfit: "Today's Profit",
+        histTodayBills: "Today's Bills",
+        histAllTime: 'All-Time Sales',
+        salesHistoryTitle: 'Sales Invoices History',
+        noSalesYet: 'No sales recorded yet.',
+        exportSalesCsv: 'Sales CSV',
+        receiptTitle: 'Sales Receipt',
+        printBill: 'Print Receipt',
+        close: 'Close',
+        cancelBillBtn: 'Cancel Bill & Restore Stock',
+        cancelBillTitle: 'Cancel Invoice',
+        cancelBillMsg: (no) => `Cancel invoice ${no} and restore all items back to stock?`,
+        toastSaleDone: (no) => `Invoice ${no} saved — stock deducted!`,
+        toastNoStock: 'Not enough stock available!',
+        toastCartEmpty: 'No items in the bill yet!',
+        toastBillCancelled: 'Invoice cancelled and stock restored',
         searchPlaceholder: 'Search name, SKU, brand, serial...',
         allCategories: 'All Categories',
         allStatuses: 'All Stock Statuses',
-        statusIn: 'In Stock',
-        statusLow: 'Low Stock',
-        statusOut: 'Out of Stock',
-        sortNewest: 'Newest First',
-        sortName: 'Name (A-Z)',
-        sortQtyAsc: 'Qty (Low → High)',
-        sortPriceDesc: 'Price (High → Low)',
+        statusIn: 'In Stock', statusLow: 'Low Stock', statusOut: 'Out of Stock',
+        sortNewest: 'Newest First', sortName: 'Name (A-Z)', sortQtyAsc: 'Qty (Low → High)', sortPriceDesc: 'Price (High → Low)',
         clearFilters: 'Clear Filters',
         showingCount: (n, t) => `Showing ${n} of ${t} items`,
-        thItem: 'Item / SKU',
-        thCat: 'Category',
-        thWarranty: 'Warranty',
-        thCost: 'Cost',
-        thPrice: 'Selling',
-        thQty: 'Qty',
-        thStatus: 'Status',
-        thActions: 'Actions',
+        thItem: 'Item / SKU', thCat: 'Category', thWarranty: 'Warranty', thCost: 'Cost', thPrice: 'Selling', thQty: 'Qty', thStatus: 'Status', thActions: 'Actions',
         emptyTitle: 'No matching items found',
         emptySub: 'Try another search term or add a new item.',
         logsTitle: 'Stock Movement Log',
-        logsSub: 'All stock additions, sales, and edits are logged automatically.',
+        logsSub: 'Sales, stock additions, and edits are logged automatically.',
         clearLogs: 'Clear Logs',
-        exportTitle: 'Export Data',
-        exportSub: 'Save as Excel CSV or full JSON backup.',
-        exportCsv: 'Download CSV (Excel)',
-        exportJson: 'JSON Backup',
-        importTitle: 'Restore Data',
-        importSub: 'Import a previously saved JSON backup file.',
-        importBtn: 'Choose JSON File',
-        printBtn: 'Print Report',
-        offlineInfoTitle: '100% Offline Security',
-        offlineInfoSub: 'This app works with zero internet. All data stays safely on this computer.',
-        restoreSample: 'Load Sample Data',
-        clearAll: 'Clear All Data',
-        modalAdd: 'Add New Item',
-        modalEdit: 'Edit Item',
-        lblName: 'Item Name',
-        lblSku: 'SKU / Code',
-        lblCategory: 'Category',
-        lblBrand: 'Brand / Model',
-        lblSerial: 'Serial No / Batch',
-        lblCost: 'Cost Price (Rs.)',
-        lblPrice: 'Selling Price (Rs.)',
-        lblQty: 'Current Quantity',
-        lblMinStock: 'Min Stock Alert Level',
-        lblWarranty: 'Warranty Period',
-        lblSupplier: 'Supplier',
-        lblNotes: 'Notes / Specs',
-        phBrand: 'e.g., Kingston / Corsair',
-        phSerial: 'Optional',
-        phSupplier: 'e.g., Unity Plaza',
-        phNotes: 'Specs or additional notes...',
-        profitLbl: 'Profit',
-        cancel: 'Cancel',
-        save: 'Save',
-        unitProfit: 'Profit per Unit',
-        units: 'units',
-        stockAdjustTitle: 'Adjust Stock (In / Out)',
-        adjustReasonPh: 'Reason (e.g., Restock / Sale)',
-        stockInBtn: '+ Stock In',
-        stockOutBtn: '- Stock Out',
-        no: 'No',
-        yesProceed: 'Yes, Proceed',
-        confirmDelTitle: 'Delete Item',
-        confirmDelMsg: (name) => `Are you sure you want to permanently delete "${name}"?`,
-        confirmClearLogsTitle: 'Clear Logs',
-        confirmClearLogsMsg: 'Are you sure you want to delete all stock movement logs?',
-        confirmSampleTitle: 'Load Sample Data',
-        confirmSampleMsg: 'Replace current items with sample computer parts data?',
-        confirmClearAllTitle: 'Clear All Data',
-        confirmClearAllMsg: 'Permanently delete all inventory items and logs?',
+        exportTitle: 'Export Data', exportSub: 'Save as Excel CSV or full JSON backup.',
+        exportCsv: 'Inventory CSV', exportJson: 'JSON Backup',
+        importTitle: 'Restore Data', importSub: 'Import a previously saved JSON backup file.',
+        importBtn: 'Choose JSON File', printBtn: 'Print Report',
+        offlineInfoTitle: '100% Offline Security', offlineInfoSub: 'Works with zero internet. All data stays safely on this computer.',
+        restoreSample: 'Load Sample Data', clearAll: 'Clear All Data',
+        modalAdd: 'Add New Item', modalEdit: 'Edit Item',
+        lblName: 'Item Name', lblSku: 'SKU / Code', lblCategory: 'Category', lblBrand: 'Brand / Model',
+        lblSerial: 'Serial No / Batch', lblCost: 'Cost Price (Rs.)', lblPrice: 'Selling Price (Rs.)',
+        lblQty: 'Current Quantity', lblMinStock: 'Min Stock Alert Level', lblWarranty: 'Warranty Period',
+        lblSupplier: 'Supplier', lblNotes: 'Notes / Specs',
+        phBrand: 'e.g., Kingston / Corsair', phSerial: 'Optional', phSupplier: 'e.g., Unity Plaza', phNotes: 'Specs or additional notes...',
+        profitLbl: 'Profit', cancel: 'Cancel', save: 'Save',
+        unitProfit: 'Profit per Unit', units: 'units',
+        stockAdjustTitle: 'Adjust Stock (In / Out)', adjustReasonPh: 'Reason (e.g., Restock / Sale)',
+        stockInBtn: '+ Stock In', stockOutBtn: '- Stock Out',
+        no: 'No', yesProceed: 'Yes, Proceed',
+        confirmDelTitle: 'Delete Item', confirmDelMsg: (name) => `Are you sure you want to permanently delete "${name}"?`,
+        confirmClearLogsTitle: 'Clear Logs', confirmClearLogsMsg: 'Delete all stock movement logs?',
+        confirmSampleTitle: 'Load Sample Data', confirmSampleMsg: 'Replace current items with sample computer parts data?',
+        confirmClearAllTitle: 'Clear All Data', confirmClearAllMsg: 'Permanently delete all inventory items, sales, and logs?',
         toastBelowZero: 'Quantity cannot be less than 0',
-        toastUpdated: 'Item updated successfully',
-        toastAdded: 'New item added successfully',
-        toastDeleted: 'Item deleted',
-        toastLogsCleared: 'Logs cleared',
-        toastCsv: 'CSV file downloaded',
-        toastJson: 'JSON backup saved',
-        toastRestored: 'Data restored successfully',
-        toastInvalidJson: 'Invalid JSON backup file',
-        toastSampleLoaded: 'Sample data loaded',
-        toastAllCleared: 'All data cleared',
-        noChartData: 'No stock data',
-        noteQuickIn: 'Quick stock in',
-        noteQuickOut: 'Quick stock out',
-        noteRestock: 'Low stock restock',
-        noteEditQty: 'Quantity adjusted via edit',
-        noteEdit: 'Item details updated',
-        noteNew: 'New item registered',
-        noteDel: 'Item removed',
-        stockLabel: 'Stock',
+        toastUpdated: 'Item updated successfully', toastAdded: 'New item added successfully',
+        toastDeleted: 'Item deleted', toastLogsCleared: 'Logs cleared', toastCsv: 'CSV file downloaded',
+        toastJson: 'JSON backup saved', toastRestored: 'Data restored successfully',
+        toastInvalidJson: 'Invalid JSON backup file', toastSampleLoaded: 'Sample data loaded',
+        toastAllCleared: 'All data cleared', noChartData: 'No stock data',
+        noteQuickIn: 'Quick stock in', noteQuickOut: 'Quick stock out', noteRestock: 'Low stock restock',
+        noteEditQty: 'Quantity adjusted via edit', noteEdit: 'Item details updated',
+        noteNew: 'New item registered', noteDel: 'Item removed', stockLabel: 'Stock',
         warranties: [
           { v: 'No Warranty', si: 'වගකීම් නැත', en: 'No Warranty' },
           { v: '3 Months', si: 'මාස 3', en: '3 Months' },
@@ -1008,14 +996,14 @@
 
     const SAMPLE_LOGS = [
       { id: 'log-1', itemId: 'itm-2', itemName: 'Kingston Fury Beast 16GB DDR4 3200MHz', type: 'IN', delta: 10, note: 'Restock', timestamp: Date.now() - 86400000 * 2 },
-      { id: 'log-2', itemId: 'itm-3', itemName: 'Samsung 980 Pro 1TB NVMe M.2 SSD', type: 'OUT', delta: -2, note: 'Counter Sale', timestamp: Date.now() - 86400000 },
-      { id: 'log-3', itemId: 'itm-5', itemName: 'Corsair CV650 650W 80+ Bronze PSU', type: 'OUT', delta: -1, note: 'Counter Sale', timestamp: Date.now() - 3600000 * 5 }
+      { id: 'log-2', itemId: 'itm-3', itemName: 'Samsung 980 Pro 1TB NVMe M.2 SSD', type: 'OUT', delta: -2, note: 'INV-0001 (Sale)', timestamp: Date.now() - 3600000 * 2 }
     ];
 
     const ICONS = {
       eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>',
       edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>',
       trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>',
+      printer: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
       moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>',
       sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>'
     };
@@ -1023,6 +1011,8 @@
     let lang = 'si';
     let items = [];
     let logs = [];
+    let sales = [];
+    let cart = []; // [{ itemId, qty }]
     let confirmCallback = null;
     let toastTimer = null;
 
@@ -1032,18 +1022,20 @@
       try {
         const savedLang = localStorage.getItem(STORAGE_KEY_LANG);
         if (savedLang === 'en' || savedLang === 'si') lang = savedLang;
-        if (localStorage.getItem(STORAGE_KEY_THEME) === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
+        if (localStorage.getItem(STORAGE_KEY_THEME) === 'dark') document.documentElement.classList.add('dark');
         const rawItems = localStorage.getItem(STORAGE_KEY_ITEMS);
         const rawLogs = localStorage.getItem(STORAGE_KEY_LOGS);
+        const rawSales = localStorage.getItem(STORAGE_KEY_SALES);
         items = rawItems ? JSON.parse(rawItems) : JSON.parse(JSON.stringify(SAMPLE_ITEMS));
         logs = rawLogs ? JSON.parse(rawLogs) : JSON.parse(JSON.stringify(SAMPLE_LOGS));
+        sales = rawSales ? JSON.parse(rawSales) : [];
         if (!Array.isArray(items)) items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
         if (!Array.isArray(logs)) logs = [];
+        if (!Array.isArray(sales)) sales = [];
       } catch (e) {
         items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
         logs = JSON.parse(JSON.stringify(SAMPLE_LOGS));
+        sales = [];
       }
       updateThemeIcon();
     }
@@ -1052,6 +1044,7 @@
       try {
         localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
         localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+        localStorage.setItem(STORAGE_KEY_SALES, JSON.stringify(sales));
       } catch (e) {}
     }
 
@@ -1073,31 +1066,60 @@
       return found ? found[lang] : catId;
     }
 
+    function isToday(ts) {
+      const d = new Date(ts);
+      const now = new Date();
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    }
+
     function applyTranslations() {
       const d = t();
       document.getElementById('langSiBtn').classList.toggle('active', lang === 'si');
       document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
-
       document.getElementById('txtAppTitle').textContent = d.appTitle;
       document.getElementById('txtAppSub').textContent = d.appSub;
       document.getElementById('txtAddNewBtn').textContent = d.addNew;
       document.getElementById('txtTabDashboard').textContent = d.tabDashboard;
+      document.getElementById('txtTabSales').textContent = d.tabSales;
       document.getElementById('txtTabInventory').textContent = d.tabInventory;
       document.getElementById('txtTabLogs').textContent = d.tabLogs;
       document.getElementById('txtTabTools').textContent = d.tabTools;
 
-      document.getElementById('txtKpiSkus').textContent = d.kpiSkus;
-      document.getElementById('txtKpiSkusSub').textContent = d.kpiSkusSub;
+      document.getElementById('txtKpiTodaySales').textContent = d.kpiTodaySales;
       document.getElementById('txtKpiUnits').textContent = d.kpiUnits;
-      document.getElementById('txtKpiUnitsSub').textContent = d.kpiUnitsSub;
       document.getElementById('txtKpiVal').textContent = d.kpiVal;
       document.getElementById('txtKpiLow').textContent = d.kpiLow;
       document.getElementById('txtChartTitle').textContent = d.chartTitle;
       document.getElementById('txtChartSub').textContent = d.chartSub;
+      document.getElementById('quickGoPosBtn').textContent = d.quickPos;
       document.getElementById('txtAlertsTitle').textContent = d.alertsTitle;
       document.getElementById('viewAllLowStockBtn').textContent = d.viewAll;
       document.getElementById('txtRecentLogsTitle').textContent = d.recentLogsTitle;
       document.getElementById('viewAllLogsBtn').textContent = d.seeMore;
+
+      document.getElementById('subPosBtn').textContent = d.subPos;
+      document.getElementById('subHistoryBtn').textContent = d.subHistory;
+      document.getElementById('txtPosCatalogTitle').textContent = d.posCatalogTitle;
+      document.getElementById('txtPosAutoDeductHint').textContent = d.posAutoDeduct;
+      document.getElementById('posSearchInput').placeholder = d.posSearchPh;
+      document.getElementById('txtCurrentBillTitle').textContent = d.currentBillTitle;
+      document.getElementById('clearCartBtn').textContent = d.clearCart;
+      document.getElementById('billCustomerName').placeholder = d.custNamePh;
+      document.getElementById('billCustomerPhone').placeholder = d.custPhonePh;
+      document.getElementById('lblBillPayment').textContent = d.lblPayment;
+      document.getElementById('lblBillDiscount').textContent = d.lblDiscount;
+      document.getElementById('lblSubtotal').textContent = d.lblSubtotal;
+      document.getElementById('lblEstProfit').textContent = d.lblEstProfit;
+      document.getElementById('lblGrandTotal').textContent = d.lblGrandTotal;
+      document.getElementById('billCashGiven').placeholder = d.cashGivenPh;
+      document.getElementById('lblChange').textContent = d.lblChange;
+      document.getElementById('completeSaleBtn').textContent = d.completeSale;
+      document.getElementById('lblHistTodaySales').textContent = d.histTodaySales;
+      document.getElementById('lblHistTodayProfit').textContent = d.histTodayProfit;
+      document.getElementById('lblHistTodayBills').textContent = d.histTodayBills;
+      document.getElementById('lblHistAllTime').textContent = d.histAllTime;
+      document.getElementById('txtSalesHistoryTitle').textContent = d.salesHistoryTitle;
+      document.getElementById('exportSalesCsvTopBtn').textContent = d.exportSalesCsv;
 
       document.getElementById('searchInput').placeholder = d.searchPlaceholder;
       document.getElementById('clearFiltersBtn').textContent = d.clearFilters;
@@ -1119,6 +1141,7 @@
       document.getElementById('txtExportTitle').textContent = d.exportTitle;
       document.getElementById('txtExportSub').textContent = d.exportSub;
       document.getElementById('exportCsvBtn').textContent = d.exportCsv;
+      document.getElementById('exportSalesCsvBtn').textContent = d.exportSalesCsv;
       document.getElementById('exportJsonBtn').textContent = d.exportJson;
       document.getElementById('txtImportTitle').textContent = d.importTitle;
       document.getElementById('txtImportSub').textContent = d.importSub;
@@ -1149,57 +1172,42 @@
       document.getElementById('saveItemBtn').textContent = d.save;
       document.getElementById('confirmCancelBtn').textContent = d.no;
       document.getElementById('confirmOkBtn').textContent = d.yesProceed;
+      document.getElementById('receiptModalTitle').textContent = d.receiptTitle;
+      document.getElementById('receiptCloseBtn').textContent = d.close;
+      document.getElementById('receiptPrintBtn').textContent = d.printBill;
 
-      // Preserve select values when repopulating
       const prevCatFilter = document.getElementById('categoryFilter').value || 'all';
       const prevStockFilter = document.getElementById('stockFilter').value || 'all';
       const prevSort = document.getElementById('sortSelect').value || 'newest';
       const prevFormCat = document.getElementById('itemCategory').value || 'CPU';
       const prevWarranty = document.getElementById('itemWarranty').value || '1 Year';
 
-      const catFilter = document.getElementById('categoryFilter');
-      catFilter.innerHTML = `<option value="all">${escapeHtml(d.allCategories)}</option>` +
+      document.getElementById('categoryFilter').innerHTML = `<option value="all">${escapeHtml(d.allCategories)}</option>` +
         CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(c[lang])}</option>`).join('');
-      catFilter.value = prevCatFilter;
+      document.getElementById('categoryFilter').value = prevCatFilter;
 
-      const formCat = document.getElementById('itemCategory');
-      formCat.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(c[lang])}</option>`).join('');
-      formCat.value = prevFormCat;
+      document.getElementById('itemCategory').innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(c[lang])}</option>`).join('');
+      document.getElementById('itemCategory').value = prevFormCat;
 
-      const stockFilter = document.getElementById('stockFilter');
-      stockFilter.innerHTML = `
-        <option value="all">${escapeHtml(d.allStatuses)}</option>
-        <option value="in">${escapeHtml(d.statusIn)}</option>
-        <option value="low">${escapeHtml(d.statusLow)}</option>
-        <option value="out">${escapeHtml(d.statusOut)}</option>
-      `;
-      stockFilter.value = prevStockFilter;
+      document.getElementById('stockFilter').innerHTML = `<option value="all">${escapeHtml(d.allStatuses)}</option><option value="in">${escapeHtml(d.statusIn)}</option><option value="low">${escapeHtml(d.statusLow)}</option><option value="out">${escapeHtml(d.statusOut)}</option>`;
+      document.getElementById('stockFilter').value = prevStockFilter;
 
-      const sortSel = document.getElementById('sortSelect');
-      sortSel.innerHTML = `
-        <option value="newest">${escapeHtml(d.sortNewest)}</option>
-        <option value="name">${escapeHtml(d.sortName)}</option>
-        <option value="qtyAsc">${escapeHtml(d.sortQtyAsc)}</option>
-        <option value="priceDesc">${escapeHtml(d.sortPriceDesc)}</option>
-      `;
-      sortSel.value = prevSort;
+      document.getElementById('sortSelect').innerHTML = `<option value="newest">${escapeHtml(d.sortNewest)}</option><option value="name">${escapeHtml(d.sortName)}</option><option value="qtyAsc">${escapeHtml(d.sortQtyAsc)}</option><option value="priceDesc">${escapeHtml(d.sortPriceDesc)}</option>`;
+      document.getElementById('sortSelect').value = prevSort;
 
-      const warSel = document.getElementById('itemWarranty');
-      warSel.innerHTML = d.warranties.map(w => `<option value="${escapeHtml(w.v)}">${escapeHtml(w[lang])}</option>`).join('');
-      warSel.value = prevWarranty;
+      document.getElementById('itemWarranty').innerHTML = d.warranties.map(w => `<option value="${escapeHtml(w.v)}">${escapeHtml(w[lang])}</option>`).join('');
+      document.getElementById('itemWarranty').value = prevWarranty;
       updateMarginPreview();
     }
 
     function updateThemeIcon() {
-      const isDark = document.documentElement.classList.contains('dark');
-      document.getElementById('themeToggleBtn').innerHTML = isDark ? ICONS.sun : ICONS.moon;
+      document.getElementById('themeToggleBtn').innerHTML = document.documentElement.classList.contains('dark') ? ICONS.sun : ICONS.moon;
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light'); } catch (e) {}
-      updateThemeIcon();
-      drawCategoryChart();
+      updateThemeIcon(); drawCategoryChart();
     }
 
     function formatLKR(amount) {
@@ -1228,7 +1236,7 @@
       document.getElementById('toastText').textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function openConfirm(title, message, onOk) {
@@ -1238,38 +1246,291 @@
       document.getElementById('confirmModal').classList.remove('hidden');
     }
 
-    function closeConfirm() {
-      document.getElementById('confirmModal').classList.add('hidden');
-      confirmCallback = null;
-    }
+    function closeConfirm() { document.getElementById('confirmModal').classList.add('hidden'); confirmCallback = null; }
 
     function addLog(itemId, itemName, type, delta, note) {
-      logs.unshift({
-        id: 'log-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-        itemId, itemName, type, delta, note: note || '', timestamp: Date.now()
-      });
-      if (logs.length > 200) logs = logs.slice(0, 200);
+      logs.unshift({ id: 'log-' + Date.now() + '-' + Math.floor(Math.random() * 1000), itemId, itemName, type, delta, note: note || '', timestamp: Date.now() });
+      if (logs.length > 300) logs = logs.slice(0, 300);
     }
 
     function switchTab(tab) {
-      ['dashboard', 'inventory', 'logs', 'tools'].forEach(tb => {
+      ['dashboard', 'sales', 'inventory', 'logs', 'tools'].forEach(tb => {
         document.getElementById('view-' + tb).classList.toggle('hidden', tb !== tab);
       });
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       if (tab === 'dashboard') renderDashboard();
+      else if (tab === 'sales') renderSales();
       else if (tab === 'inventory') renderInventory();
       else if (tab === 'logs') renderLogs();
     }
 
+    function switchSalesSubTab(sub) {
+      document.getElementById('subPosBtn').classList.toggle('active', sub === 'pos');
+      document.getElementById('subHistoryBtn').classList.toggle('active', sub === 'history');
+      document.getElementById('salesPosPane').classList.toggle('hidden', sub !== 'pos');
+      document.getElementById('salesHistoryPane').classList.toggle('hidden', sub !== 'history');
+      if (sub === 'history') renderSalesHistory();
+    }
+
     function renderAll() {
       document.getElementById('navInventoryCount').textContent = items.length;
+      document.getElementById('navCartCount').textContent = cart.reduce((s, c) => s + c.qty, 0);
       renderDashboard();
+      renderSales();
       renderInventory();
       renderLogs();
     }
 
+    /* ================= POS / SALES LOGIC ================= */
+    function addToCart(itemId) {
+      const item = items.find(i => i.id === itemId);
+      if (!item || item.qty <= 0) { showToast(t().toastNoStock); return; }
+      const existing = cart.find(c => c.itemId === itemId);
+      if (existing) {
+        if (existing.qty >= item.qty) { showToast(t().toastNoStock); return; }
+        existing.qty += 1;
+      } else {
+        cart.push({ itemId, qty: 1 });
+      }
+      renderSales();
+      document.getElementById('navCartCount').textContent = cart.reduce((s, c) => s + c.qty, 0);
+    }
+
+    function updateCartQty(itemId, delta) {
+      const idx = cart.findIndex(c => c.itemId === itemId);
+      if (idx === -1) return;
+      const item = items.find(i => i.id === itemId);
+      const next = cart[idx].qty + delta;
+      if (next <= 0) {
+        cart.splice(idx, 1);
+      } else if (item && next > item.qty) {
+        showToast(t().toastNoStock);
+        return;
+      } else {
+        cart[idx].qty = next;
+      }
+      renderSales();
+      document.getElementById('navCartCount').textContent = cart.reduce((s, c) => s + c.qty, 0);
+    }
+
+    function calcCartTotals() {
+      let subtotal = 0, totalCost = 0;
+      cart.forEach(c => {
+        const it = items.find(i => i.id === c.itemId);
+        if (it) {
+          subtotal += (Number(it.price) || 0) * c.qty;
+          totalCost += (Number(it.cost) || 0) * c.qty;
+        }
+      });
+      const discount = Math.min(subtotal, Math.max(0, Number(document.getElementById('billDiscount').value) || 0));
+      const grandTotal = subtotal - discount;
+      const profit = grandTotal - totalCost;
+      const cashGiven = Number(document.getElementById('billCashGiven').value) || 0;
+      const change = cashGiven > 0 ? cashGiven - grandTotal : 0;
+      return { subtotal, discount, grandTotal, profit, change };
+    }
+
+    function renderCartTotals() {
+      const { subtotal, grandTotal, profit, change } = calcCartTotals();
+      document.getElementById('billSubtotal').textContent = formatLKR(subtotal);
+      document.getElementById('billEstProfit').textContent = formatLKR(profit);
+      document.getElementById('billGrandTotal').textContent = formatLKR(grandTotal);
+      const chEl = document.getElementById('billChange');
+      chEl.textContent = formatLKR(change);
+      chEl.style.color = change < 0 ? 'var(--rose)' : 'var(--emerald)';
+    }
+
+    function renderSales() {
+      const d = t();
+      const todaySales = sales.filter(s => isToday(s.timestamp));
+      const todayTotal = todaySales.reduce((s, x) => s + x.total, 0);
+      document.getElementById('salesSummaryBadge').textContent = `${d.kpiTodaySales}: ${formatLKR(todayTotal)}`;
+
+      // Filter out deleted or zeroed cart items
+      cart = cart.filter(c => {
+        const it = items.find(i => i.id === c.itemId);
+        if (!it || it.qty <= 0) return false;
+        if (c.qty > it.qty) c.qty = it.qty;
+        return true;
+      });
+      document.getElementById('navCartCount').textContent = cart.reduce((s, c) => s + c.qty, 0);
+
+      // Catalog
+      const q = document.getElementById('posSearchInput').value.trim().toLowerCase();
+      const matches = items.filter(it => {
+        if (!q) return true;
+        return [it.name, it.sku, it.brand, it.serial].join(' ').toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('posCatalogGrid');
+      grid.innerHTML = matches.length === 0
+        ? `<div class="empty" style="grid-column:1/-1;">${escapeHtml(d.emptyTitle)}</div>`
+        : matches.map(it => {
+            const st = getStockStatus(it);
+            const inCart = cart.find(c => c.itemId === it.id);
+            const remaining = it.qty - (inCart ? inCart.qty : 0);
+            return `
+              <button type="button" class="pos-item" data-add-cart="${escapeHtml(it.id)}" ${remaining <= 0 ? 'disabled' : ''}>
+                <div>
+                  <div class="pos-item-name">${escapeHtml(it.name)}</div>
+                  <div class="pos-item-meta">${escapeHtml(it.sku)} • ${escapeHtml(getWarrantyLabel(it.warranty))}</div>
+                </div>
+                <div class="pos-item-foot">
+                  <span class="pos-item-price">${formatLKR(it.price)}</span>
+                  <span class="badge ${st.cls}">${remaining}</span>
+                </div>
+              </button>`;
+          }).join('');
+
+      // Cart
+      const cartEl = document.getElementById('cartItemsList');
+      cartEl.innerHTML = cart.length === 0
+        ? `<div class="empty" style="padding:20px 10px;">${escapeHtml(d.cartEmpty)}</div>`
+        : cart.map(c => {
+            const it = items.find(i => i.id === c.itemId);
+            if (!it) return '';
+            const lineTotal = (Number(it.price) || 0) * c.qty;
+            return `
+              <div class="cart-row">
+                <div class="min-w-0" style="flex:1;">
+                  <div class="cart-row-name truncate">${escapeHtml(it.name)}</div>
+                  <div class="cart-row-sub">${formatLKR(it.price)} × ${c.qty} = <strong>${formatLKR(lineTotal)}</strong></div>
+                </div>
+                <div class="qty-ctrl">
+                  <button type="button" class="qty-btn" data-cart-dec="${escapeHtml(it.id)}">-</button>
+                  <span class="qty-num">${c.qty}</span>
+                  <button type="button" class="qty-btn" data-cart-inc="${escapeHtml(it.id)}">+</button>
+                </div>
+              </div>`;
+          }).join('');
+
+      renderCartTotals();
+      renderSalesHistory();
+    }
+
+    function completeSale() {
+      const d = t();
+      if (cart.length === 0) { showToast(d.toastCartEmpty); return; }
+
+      const { subtotal, discount, grandTotal, profit } = calcCartTotals();
+      const invNum = 'INV-' + String(sales.length + 1).padStart(4, '0');
+      const soldItems = [];
+
+      // Validate and deduct stock automatically
+      for (const c of cart) {
+        const it = items.find(i => i.id === c.itemId);
+        if (!it || it.qty < c.qty) { showToast(d.toastNoStock); return; }
+      }
+      for (const c of cart) {
+        const it = items.find(i => i.id === c.itemId);
+        it.qty -= c.qty;
+        it.updatedAt = Date.now();
+        soldItems.push({
+          itemId: it.id, name: it.name, sku: it.sku, warranty: it.warranty || 'No Warranty',
+          cost: Number(it.cost) || 0, price: Number(it.price) || 0, qty: c.qty
+        });
+        addLog(it.id, it.name, 'OUT', -c.qty, `${invNum} (${lang === 'si' ? 'විකිණීම' : 'Sale'})`);
+      }
+
+      const sale = {
+        id: 'sale-' + Date.now(),
+        invoiceNo: invNum,
+        timestamp: Date.now(),
+        customerName: document.getElementById('billCustomerName').value.trim(),
+        customerPhone: document.getElementById('billCustomerPhone').value.trim(),
+        paymentMethod: document.getElementById('billPaymentMethod').value,
+        items: soldItems,
+        subtotal, discount, total: grandTotal, profit
+      };
+      sales.unshift(sale);
+
+      // Reset cart & inputs
+      cart = [];
+      document.getElementById('billCustomerName').value = '';
+      document.getElementById('billCustomerPhone').value = '';
+      document.getElementById('billDiscount').value = 0;
+      document.getElementById('billCashGiven').value = '';
+
+      saveState();
+      renderAll();
+      showToast(d.toastSaleDone(invNum));
+      openReceiptModal(sale.id);
+    }
+
+    function renderSalesHistory() {
+      const d = t();
+      const todaySales = sales.filter(s => isToday(s.timestamp));
+      document.getElementById('histTodaySales').textContent = formatLKR(todaySales.reduce((s, x) => s + x.total, 0));
+      document.getElementById('histTodayProfit').textContent = formatLKR(todaySales.reduce((s, x) => s + x.profit, 0));
+      document.getElementById('histTodayBills').textContent = todaySales.length;
+      document.getElementById('histAllTime').textContent = formatLKR(sales.reduce((s, x) => s + x.total, 0));
+
+      const el = document.getElementById('salesHistoryList');
+      if (sales.length === 0) {
+        el.innerHTML = `<div class="empty">${escapeHtml(d.noSalesYet)}</div>`;
+        return;
+      }
+      el.innerHTML = sales.map(sale => `
+        <div class="log-row">
+          <div class="min-w-0">
+            <div style="font-size:13px;font-weight:700;">${escapeHtml(sale.invoiceNo)} • ${formatLKR(sale.total)} <span class="badge badge-in" style="margin-left:4px;">+${formatLKR(sale.profit)}</span></div>
+            <div style="font-size:11px;color:var(--text-muted);">${formatDate(sale.timestamp)} • ${escapeHtml(sale.paymentMethod)}${sale.customerName ? ' • ' + escapeHtml(sale.customerName) : ''} • ${sale.items.reduce((a, b) => a + b.qty, 0)} ${escapeHtml(d.units)}</div>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="act-btn" data-view-receipt="${escapeHtml(sale.id)}" title="Receipt">${ICONS.printer}</button>
+            <button type="button" class="act-btn del" data-cancel-sale="${escapeHtml(sale.id)}" title="Cancel & Restore Stock">${ICONS.trash}</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openReceiptModal(saleId) {
+      const sale = sales.find(s => s.id === saleId);
+      if (!sale) return;
+      const d = t();
+      document.getElementById('receiptContent').innerHTML = `
+        <div class="receipt-head">
+          <div style="font-size:15px;font-weight:700;">${escapeHtml(d.appTitle)}</div>
+          <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(sale.invoiceNo)} • ${formatDate(sale.timestamp)}</div>
+          ${sale.customerName ? `<div style="margin-top:4px;font-size:12px;">${escapeHtml(sale.customerName)} ${sale.customerPhone ? '(' + escapeHtml(sale.customerPhone) + ')' : ''}</div>` : ''}
+        </div>
+        <table class="receipt-table">
+          <thead><tr><th>Item</th><th class="text-center">Qty</th><th class="text-right">Total</th></tr></thead>
+          <tbody>
+            ${sale.items.map(it => `
+              <tr>
+                <td><div style="font-weight:600;">${escapeHtml(it.name)}</div><div style="font-size:10px;color:var(--text-muted);">${escapeHtml(getWarrantyLabel(it.warranty))} • ${formatLKR(it.price)}</div></td>
+                <td class="text-center">${it.qty}</td>
+                <td class="text-right">${formatLKR(it.price * it.qty)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
+          <div class="tot-line"><span>${escapeHtml(d.lblSubtotal)}</span><span>${formatLKR(sale.subtotal)}</span></div>
+          ${sale.discount > 0 ? `<div class="tot-line"><span>${escapeHtml(d.lblDiscount)}</span><span>-${formatLKR(sale.discount)}</span></div>` : ''}
+          <div class="tot-line" style="font-size:15px;font-weight:700;padding-top:6px;border-top:1px dashed var(--border);"><span>${escapeHtml(d.lblGrandTotal)}</span><span>${formatLKR(sale.total)}</span></div>
+          <div class="tot-line" style="color:var(--text-muted);"><span>${escapeHtml(d.lblPayment)}</span><span>${escapeHtml(sale.paymentMethod)}</span></div>
+        </div>`;
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function cancelSale(saleId) {
+      const sale = sales.find(s => s.id === saleId);
+      if (!sale) return;
+      const d = t();
+      openConfirm(d.cancelBillTitle, d.cancelBillMsg(sale.invoiceNo), () => {
+        sale.items.forEach(si => {
+          const it = items.find(i => i.id === si.itemId);
+          if (it) {
+            it.qty += si.qty;
+            it.updatedAt = Date.now();
+            addLog(it.id, it.name, 'IN', si.qty, `${sale.invoiceNo} Cancelled (Restored)`);
+          }
+        });
+        sales = sales.filter(s => s.id !== saleId);
+        saveState(); renderAll(); showToast(d.toastBillCancelled);
+      });
+    }
+
+    /* ================= CHART & DASHBOARD ================= */
     function drawCategoryChart() {
       const canvas = document.getElementById('categoryCanvas');
       if (!canvas) return;
@@ -1277,8 +1538,7 @@
       const width = parent.clientWidth || 320;
       const height = parent.clientHeight || 240;
       const dpr = window.devicePixelRatio || 1;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      canvas.width = width * dpr; canvas.height = height * dpr;
       const ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
 
@@ -1288,33 +1548,21 @@
       const barColor = isDark ? '#6366f1' : '#4f46e5';
 
       ctx.clearRect(0, 0, width, height);
-
       const totals = {};
       CATEGORIES.forEach(c => { totals[c.id] = 0; });
-      items.forEach(item => {
-        totals[item.category] = (totals[item.category] || 0) + ((Number(item.qty) || 0) * (Number(item.cost) || 0));
-      });
+      items.forEach(item => { totals[item.category] = (totals[item.category] || 0) + ((Number(item.qty) || 0) * (Number(item.cost) || 0)); });
       const active = CATEGORIES.filter(c => totals[c.id] > 0);
       if (active.length === 0) {
-        ctx.fillStyle = textColor;
-        ctx.font = '13px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(t().noChartData, width / 2, height / 2);
-        return;
+        ctx.fillStyle = textColor; ctx.font = '13px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(t().noChartData, width / 2, height / 2); return;
       }
 
       const padLeft = 48, padRight = 14, padTop = 20, padBottom = 34;
-      const plotW = width - padLeft - padRight;
-      const plotH = height - padTop - padBottom;
+      const plotW = width - padLeft - padRight, plotH = height - padTop - padBottom;
       const maxVal = Math.max(...active.map(c => totals[c.id]), 1);
 
-      ctx.strokeStyle = gridColor;
-      ctx.lineWidth = 1;
-      ctx.fillStyle = textColor;
-      ctx.font = '11px system-ui, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-
+      ctx.strokeStyle = gridColor; ctx.lineWidth = 1; ctx.fillStyle = textColor;
+      ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       for (let i = 0; i <= 4; i++) {
         const y = padTop + plotH - (plotH * i) / 4;
         const val = (maxVal * i) / 4;
@@ -1324,7 +1572,6 @@
 
       const slotW = plotW / active.length;
       const barW = Math.min(44, slotW * 0.62);
-
       active.forEach((cat, idx) => {
         const val = totals[cat.id];
         const barH = Math.max(4, (val / maxVal) * plotH);
@@ -1333,83 +1580,60 @@
         const r = Math.min(7, barW / 2, barH);
         ctx.fillStyle = barColor;
         ctx.beginPath();
-        ctx.moveTo(x, y + barH);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.lineTo(x + barW - r, y);
-        ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
-        ctx.lineTo(x + barW, y + barH);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(x, y + barH); ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y); ctx.lineTo(x + barW - r, y);
+        ctx.quadraticCurveTo(x + barW, y, x + barW, y + r); ctx.lineTo(x + barW, y + barH);
+        ctx.closePath(); ctx.fill();
 
-        ctx.fillStyle = textColor;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.font = '10px system-ui, sans-serif';
+        ctx.fillStyle = textColor; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = '10px system-ui, sans-serif';
         ctx.fillText(cat.id.length > 5 ? cat.id.slice(0, 4) : cat.id, x + barW / 2, padTop + plotH + 8);
       });
     }
 
     function renderDashboard() {
       const d = t();
-      const totalSkus = items.length;
-      const totalUnits = items.reduce((s, i) => s + (Number(i.qty) || 0), 0);
+      const todaySales = sales.filter(s => isToday(s.timestamp));
+      document.getElementById('kpiTodaySales').textContent = formatLKR(todaySales.reduce((s, x) => s + x.total, 0));
+      document.getElementById('kpiTodayProfit').textContent = `${d.kpiTodayProfit}: ${formatLKR(todaySales.reduce((s, x) => s + x.profit, 0))}`;
+      document.getElementById('kpiTotalUnits').textContent = items.reduce((s, i) => s + (Number(i.qty) || 0), 0);
+      document.getElementById('kpiSkusFoot').textContent = `${d.kpiSkusSub}: ${items.length}`;
       const totalCostVal = items.reduce((s, i) => s + ((Number(i.qty) || 0) * (Number(i.cost) || 0)), 0);
       const totalSellVal = items.reduce((s, i) => s + ((Number(i.qty) || 0) * (Number(i.price) || 0)), 0);
-      const lowItems = items.filter(i => getStockStatus(i).key === 'low');
-      const outItems = items.filter(i => getStockStatus(i).key === 'out');
-
-      document.getElementById('kpiTotalSkus').textContent = totalSkus;
-      document.getElementById('kpiTotalUnits').textContent = totalUnits;
       document.getElementById('kpiTotalValue').textContent = formatLKR(totalCostVal);
       document.getElementById('kpiPotentialRevenue').textContent = `${d.kpiSellVal}: ${formatLKR(totalSellVal)}`;
+      const lowItems = items.filter(i => getStockStatus(i).key === 'low');
+      const outItems = items.filter(i => getStockStatus(i).key === 'out');
       document.getElementById('kpiLowStock').textContent = lowItems.length + outItems.length;
       document.getElementById('kpiOutOfStock').textContent = `${d.kpiOutSub}: ${outItems.length}`;
 
       const alerts = [...outItems, ...lowItems].sort((a, b) => (a.qty || 0) - (b.qty || 0));
-      const lowEl = document.getElementById('lowStockList');
-      lowEl.innerHTML = alerts.length === 0
+      document.getElementById('lowStockList').innerHTML = alerts.length === 0
         ? `<div class="empty" style="padding:24px 10px;">${escapeHtml(d.allSufficient)}</div>`
         : alerts.slice(0, 6).map(item => {
             const st = getStockStatus(item);
-            return `
-              <div class="alert-item">
-                <div class="min-w-0">
-                  <div class="alert-name">${escapeHtml(item.name)}</div>
-                  <div class="alert-meta">${escapeHtml(item.sku)} • ${escapeHtml(d.minLevel)}: ${item.minStock}</div>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                  <span class="badge ${st.cls}">${item.qty}</span>
-                  <button type="button" data-quick-add="${escapeHtml(item.id)}" class="qty-btn plus">+</button>
-                </div>
-              </div>`;
+            return `<div class="alert-item"><div class="min-w-0"><div class="alert-name">${escapeHtml(item.name)}</div><div class="alert-meta">${escapeHtml(item.sku)} • ${escapeHtml(d.minLevel)}: ${item.minStock}</div></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span class="badge ${st.cls}">${item.qty}</span><button type="button" data-quick-add="${escapeHtml(item.id)}" class="qty-btn plus">+</button></div></div>`;
           }).join('');
 
       document.getElementById('recentLogsList').innerHTML = logs.length === 0
         ? `<div class="empty" style="padding:20px;">${escapeHtml(d.noLogs)}</div>`
         : logs.slice(0, 5).map(logRowHtml).join('');
-
       drawCategoryChart();
     }
 
+    /* ================= INVENTORY & LOGS ================= */
     function getFilteredItems() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const cat = document.getElementById('categoryFilter').value;
       const st = document.getElementById('stockFilter').value;
       const sort = document.getElementById('sortSelect').value;
-
       document.getElementById('clearFiltersBtn').classList.toggle('hidden', q === '' && cat === 'all' && st === 'all');
 
       const list = items.filter(item => {
         if (cat !== 'all' && item.category !== cat) return false;
         if (st !== 'all' && getStockStatus(item).key !== st) return false;
-        if (q) {
-          const hay = [item.name, item.sku, item.brand, item.serial, item.supplier, item.notes].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && ![item.name, item.sku, item.brand, item.serial, item.supplier, item.notes].join(' ').toLowerCase().includes(q)) return false;
         return true;
       });
-
       if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
       else if (sort === 'qtyAsc') list.sort((a, b) => (a.qty || 0) - (b.qty || 0));
       else if (sort === 'priceDesc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
@@ -1423,95 +1647,48 @@
       const tbody = document.getElementById('inventoryTableBody');
       const cards = document.getElementById('inventoryCardsContainer');
       const empty = document.getElementById('inventoryEmptyState');
-
       document.getElementById('filteredSummary').textContent = d.showingCount(list.length, items.length);
 
-      if (list.length === 0) {
-        tbody.innerHTML = ''; cards.innerHTML = ''; empty.classList.remove('hidden'); return;
-      }
+      if (list.length === 0) { tbody.innerHTML = ''; cards.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
 
       tbody.innerHTML = list.map(item => {
         const st = getStockStatus(item);
-        return `
-          <tr>
-            <td>
-              <button type="button" data-detail="${escapeHtml(item.id)}" style="text-align:left;">
-                <div style="font-weight:600;">${escapeHtml(item.name)}</div>
-                <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(item.sku)}${item.brand ? ' • ' + escapeHtml(item.brand) : ''}</div>
-              </button>
-            </td>
-            <td style="font-size:12px;color:var(--text-muted);">${escapeHtml(item.category)}</td>
-            <td style="font-size:12px;color:var(--text-muted);">${escapeHtml(getWarrantyLabel(item.warranty))}</td>
-            <td class="text-right" style="font-size:12px;color:var(--text-muted);">${formatLKR(item.cost)}</td>
-            <td class="text-right" style="font-weight:700;">${formatLKR(item.price)}</td>
-            <td class="text-center">
-              <div class="qty-ctrl">
-                <button type="button" data-dec="${escapeHtml(item.id)}" class="qty-btn">-</button>
-                <span class="qty-num">${item.qty}</span>
-                <button type="button" data-inc="${escapeHtml(item.id)}" class="qty-btn">+</button>
-              </div>
-            </td>
-            <td class="text-center"><span class="badge ${st.cls}">${st.label}</span></td>
-            <td class="text-right" style="white-space:nowrap;">
-              <button type="button" data-detail="${escapeHtml(item.id)}" class="act-btn">${ICONS.eye}</button>
-              <button type="button" data-edit="${escapeHtml(item.id)}" class="act-btn">${ICONS.edit}</button>
-              <button type="button" data-del="${escapeHtml(item.id)}" class="act-btn del">${ICONS.trash}</button>
-            </td>
-          </tr>`;
+        return `<tr>
+          <td><button type="button" data-detail="${escapeHtml(item.id)}" style="text-align:left;"><div style="font-weight:600;">${escapeHtml(item.name)}</div><div style="font-size:11px;color:var(--text-muted);">${escapeHtml(item.sku)}${item.brand ? ' • ' + escapeHtml(item.brand) : ''}</div></button></td>
+          <td style="font-size:12px;color:var(--text-muted);">${escapeHtml(item.category)}</td>
+          <td style="font-size:12px;color:var(--text-muted);">${escapeHtml(getWarrantyLabel(item.warranty))}</td>
+          <td class="text-right" style="font-size:12px;color:var(--text-muted);">${formatLKR(item.cost)}</td>
+          <td class="text-right" style="font-weight:700;">${formatLKR(item.price)}</td>
+          <td class="text-center"><div class="qty-ctrl"><button type="button" data-dec="${escapeHtml(item.id)}" class="qty-btn">-</button><span class="qty-num">${item.qty}</span><button type="button" data-inc="${escapeHtml(item.id)}" class="qty-btn">+</button></div></td>
+          <td class="text-center"><span class="badge ${st.cls}">${st.label}</span></td>
+          <td class="text-right" style="white-space:nowrap;">
+            <button type="button" data-detail="${escapeHtml(item.id)}" class="act-btn">${ICONS.eye}</button>
+            <button type="button" data-edit="${escapeHtml(item.id)}" class="act-btn">${ICONS.edit}</button>
+            <button type="button" data-del="${escapeHtml(item.id)}" class="act-btn del">${ICONS.trash}</button>
+          </td>
+        </tr>`;
       }).join('');
 
       cards.innerHTML = list.map(item => {
         const st = getStockStatus(item);
-        return `
-          <div class="card">
-            <div class="m-card-top">
-              <div class="min-w-0">
-                <div style="font-weight:700;font-size:14px;">${escapeHtml(item.name)}</div>
-                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(item.sku)} • ${escapeHtml(item.category)}</div>
-              </div>
-              <span class="badge ${st.cls}">${st.label}</span>
-            </div>
-            <div class="m-card-stats">
-              <div><span class="m-stat-lbl">${escapeHtml(d.thCost)}</span><strong>${formatLKR(item.cost)}</strong></div>
-              <div><span class="m-stat-lbl">${escapeHtml(d.thPrice)}</span><strong style="color:var(--brand);">${formatLKR(item.price)}</strong></div>
-              <div><span class="m-stat-lbl">${escapeHtml(d.thWarranty)}</span><strong>${escapeHtml(getWarrantyLabel(item.warranty))}</strong></div>
-            </div>
-            <div class="m-card-foot">
-              <div class="qty-ctrl">
-                <button type="button" data-dec="${escapeHtml(item.id)}" class="qty-btn">-</button>
-                <span class="qty-num">${item.qty}</span>
-                <button type="button" data-inc="${escapeHtml(item.id)}" class="qty-btn">+</button>
-              </div>
-              <div>
-                <button type="button" data-detail="${escapeHtml(item.id)}" class="act-btn">${ICONS.eye}</button>
-                <button type="button" data-edit="${escapeHtml(item.id)}" class="act-btn">${ICONS.edit}</button>
-                <button type="button" data-del="${escapeHtml(item.id)}" class="act-btn del">${ICONS.trash}</button>
-              </div>
-            </div>
-          </div>`;
+        return `<div class="card">
+          <div class="m-card-top"><div class="min-w-0"><div style="font-weight:700;font-size:14px;">${escapeHtml(item.name)}</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(item.sku)} • ${escapeHtml(item.category)}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
+          <div class="m-card-stats"><div><span class="m-stat-lbl">${escapeHtml(d.thCost)}</span><strong>${formatLKR(item.cost)}</strong></div><div><span class="m-stat-lbl">${escapeHtml(d.thPrice)}</span><strong style="color:var(--brand);">${formatLKR(item.price)}</strong></div><div><span class="m-stat-lbl">${escapeHtml(d.thWarranty)}</span><strong>${escapeHtml(getWarrantyLabel(item.warranty))}</strong></div></div>
+          <div class="m-card-foot"><div class="qty-ctrl"><button type="button" data-dec="${escapeHtml(item.id)}" class="qty-btn">-</button><span class="qty-num">${item.qty}</span><button type="button" data-inc="${escapeHtml(item.id)}" class="qty-btn">+</button></div><div><button type="button" data-detail="${escapeHtml(item.id)}" class="act-btn">${ICONS.eye}</button><button type="button" data-edit="${escapeHtml(item.id)}" class="act-btn">${ICONS.edit}</button><button type="button" data-del="${escapeHtml(item.id)}" class="act-btn del">${ICONS.trash}</button></div></div>
+        </div>`;
       }).join('');
     }
 
     function logRowHtml(log) {
-      let cls = 'badge-neutral';
-      let txt = escapeHtml(log.type);
+      let cls = 'badge-neutral', txt = escapeHtml(log.type);
       if (log.type === 'IN') { cls = 'badge-in'; txt = '+' + log.delta; }
       else if (log.type === 'OUT') { cls = 'badge-out'; txt = String(log.delta); }
-      return `
-        <div class="log-row">
-          <div class="min-w-0">
-            <div class="truncate" style="font-size:13px;font-weight:600;">${escapeHtml(log.itemName)}</div>
-            <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(log.note)} • ${formatDate(log.timestamp)}</div>
-          </div>
-          <span class="badge ${cls}">${txt}</span>
-        </div>`;
+      return `<div class="log-row"><div class="min-w-0"><div class="truncate" style="font-size:13px;font-weight:600;">${escapeHtml(log.itemName)}</div><div style="font-size:11px;color:var(--text-muted);">${escapeHtml(log.note)} • ${formatDate(log.timestamp)}</div></div><span class="badge ${cls}">${txt}</span></div>`;
     }
 
     function renderLogs() {
-      document.getElementById('fullLogsList').innerHTML = logs.length === 0
-        ? `<div class="empty">${escapeHtml(t().noLogs)}</div>`
-        : logs.map(logRowHtml).join('');
+      document.getElementById('fullLogsList').innerHTML = logs.length === 0 ? `<div class="empty">${escapeHtml(t().noLogs)}</div>` : logs.map(logRowHtml).join('');
     }
 
     function adjustStock(itemId, delta, note) {
@@ -1519,11 +1696,9 @@
       if (!item) return;
       const next = (Number(item.qty) || 0) + delta;
       if (next < 0) { showToast(t().toastBelowZero); return; }
-      item.qty = next;
-      item.updatedAt = Date.now();
+      item.qty = next; item.updatedAt = Date.now();
       addLog(item.id, item.name, delta >= 0 ? 'IN' : 'OUT', delta, note);
-      saveState(); renderAll();
-      showToast(`${item.name} → ${t().stockLabel}: ${item.qty}`);
+      saveState(); renderAll(); showToast(`${item.name} → ${t().stockLabel}: ${item.qty}`);
     }
 
     function updateMarginPreview() {
@@ -1565,22 +1740,15 @@
       document.getElementById('itemName').focus();
     }
 
-    function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
-
     function openDetailModal(itemId) {
       const d = t();
       const item = items.find(i => i.id === itemId);
       if (!item) return;
       const st = getStockStatus(item);
       const profit = (Number(item.price) || 0) - (Number(item.cost) || 0);
-
       document.getElementById('detailTitle').textContent = item.name;
       document.getElementById('detailBody').innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <span class="badge ${st.cls}">${st.label} (${item.qty} ${escapeHtml(d.units)})</span>
-          <span class="badge badge-neutral">${escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="badge badge-neutral">SKU: ${escapeHtml(item.sku)}</span>
-        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="badge ${st.cls}">${st.label} (${item.qty} ${escapeHtml(d.units)})</span><span class="badge badge-neutral">${escapeHtml(getCategoryLabel(item.category))}</span><span class="badge badge-neutral">SKU: ${escapeHtml(item.sku)}</span></div>
         <div class="detail-grid">
           <div><span class="detail-lbl">${escapeHtml(d.lblCost)}</span><strong style="font-size:14px;">${formatLKR(item.cost)}</strong></div>
           <div><span class="detail-lbl">${escapeHtml(d.lblPrice)}</span><strong style="font-size:14px;color:var(--brand);">${formatLKR(item.price)}</strong></div>
@@ -1594,57 +1762,38 @@
         ${item.notes ? `<div style="background:var(--surface-alt);padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:14px;">${escapeHtml(item.notes)}</div>` : ''}
         <div style="border-top:1px solid var(--border);padding-top:12px;">
           <div style="font-size:12px;font-weight:700;margin-bottom:8px;">${escapeHtml(d.stockAdjustTitle)}</div>
-          <div style="display:flex;gap:8px;margin-bottom:8px;">
-            <input id="adjustAmount" type="number" min="1" value="1" class="input" style="width:76px;" />
-            <input id="adjustNote" type="text" class="input" placeholder="${escapeHtml(d.adjustReasonPh)}" />
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" id="detailStockInBtn" class="btn-emerald" style="flex:1;">${escapeHtml(d.stockInBtn)}</button>
-            <button type="button" id="detailStockOutBtn" class="btn-danger" style="flex:1;">${escapeHtml(d.stockOutBtn)}</button>
-          </div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;"><input id="adjustAmount" type="number" min="1" value="1" class="input" style="width:76px;" /><input id="adjustNote" type="text" class="input" placeholder="${escapeHtml(d.adjustReasonPh)}" /></div>
+          <div style="display:flex;gap:8px;"><button type="button" id="detailStockInBtn" class="btn-emerald" style="flex:1;">${escapeHtml(d.stockInBtn)}</button><button type="button" id="detailStockOutBtn" class="btn-danger" style="flex:1;">${escapeHtml(d.stockOutBtn)}</button></div>
         </div>`;
-
-      document.getElementById('detailStockInBtn').addEventListener('click', () => {
-        const amt = Math.max(1, parseInt(document.getElementById('adjustAmount').value, 10) || 1);
-        const note = document.getElementById('adjustNote').value.trim() || d.noteQuickIn;
-        adjustStock(item.id, amt, note);
-        openDetailModal(item.id);
-      });
-      document.getElementById('detailStockOutBtn').addEventListener('click', () => {
-        const amt = Math.max(1, parseInt(document.getElementById('adjustAmount').value, 10) || 1);
-        const note = document.getElementById('adjustNote').value.trim() || d.noteQuickOut;
-        adjustStock(item.id, -amt, note);
-        openDetailModal(item.id);
-      });
+      document.getElementById('detailStockInBtn').addEventListener('click', () => { adjustStock(item.id, Math.max(1, parseInt(document.getElementById('adjustAmount').value, 10) || 1), document.getElementById('adjustNote').value.trim() || d.noteQuickIn); openDetailModal(item.id); });
+      document.getElementById('detailStockOutBtn').addEventListener('click', () => { adjustStock(item.id, -Math.max(1, parseInt(document.getElementById('adjustAmount').value, 10) || 1), document.getElementById('adjustNote').value.trim() || d.noteQuickOut); openDetailModal(item.id); });
       document.getElementById('detailModal').classList.remove('hidden');
     }
 
-    function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); }
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
 
     function exportCsv() {
       const headers = ['SKU', 'Name', 'Category', 'Brand', 'Serial', 'Cost (LKR)', 'Selling Price (LKR)', 'Qty', 'Min Stock', 'Warranty', 'Supplier', 'Notes'];
-      const rows = items.map(i => [
-        i.sku, i.name, i.category, i.brand || '', i.serial || '',
-        i.cost, i.price, i.qty, i.minStock, i.warranty || '', i.supplier || '', i.notes || ''
-      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
-      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `pc-stock-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      const rows = items.map(i => [i.sku, i.name, i.category, i.brand || '', i.serial || '', i.cost, i.price, i.qty, i.minStock, i.warranty || '', i.supplier || '', i.notes || ''].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      downloadFile('\uFEFF' + [headers.join(','), ...rows].join('\n'), `pc-stock-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+      showToast(t().toastCsv);
+    }
+
+    function exportSalesCsv() {
+      const headers = ['Invoice No', 'Date', 'Customer', 'Phone', 'Payment', 'Items Count', 'Subtotal', 'Discount', 'Total (LKR)', 'Profit (LKR)'];
+      const rows = sales.map(s => [s.invoiceNo, formatDate(s.timestamp), s.customerName || '', s.customerPhone || '', s.paymentMethod, s.items.reduce((a, b) => a + b.qty, 0), s.subtotal, s.discount, s.total, s.profit].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      downloadFile('\uFEFF' + [headers.join(','), ...rows].join('\n'), `pc-sales-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
       showToast(t().toastCsv);
     }
 
     function exportJson() {
-      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), items, logs }, null, 2);
-      const blob = new Blob([payload], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `pc-stock-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      downloadFile(JSON.stringify({ exportedAt: new Date().toISOString(), items, logs, sales }, null, 2), `pc-stock-pos-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
       showToast(t().toastJson);
     }
 
@@ -1653,33 +1802,34 @@
       document.getElementById('langEnBtn').addEventListener('click', () => setLanguage('en'));
       document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
       document.getElementById('openAddModalBtn').addEventListener('click', () => openItemModal(null));
-      document.getElementById('closeItemModalBtn').addEventListener('click', closeItemModal);
-      document.getElementById('cancelItemModalBtn').addEventListener('click', closeItemModal);
-      document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('closeItemModalBtn').addEventListener('click', () => document.getElementById('itemModal').classList.add('hidden'));
+      document.getElementById('cancelItemModalBtn').addEventListener('click', () => document.getElementById('itemModal').classList.add('hidden'));
+      document.getElementById('closeDetailModalBtn').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
+      document.getElementById('closeReceiptModalBtn').addEventListener('click', () => document.getElementById('receiptModal').classList.add('hidden'));
+      document.getElementById('receiptCloseBtn').addEventListener('click', () => document.getElementById('receiptModal').classList.add('hidden'));
+      document.getElementById('receiptPrintBtn').addEventListener('click', () => window.print());
       document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
-      document.getElementById('confirmOkBtn').addEventListener('click', () => {
-        if (typeof confirmCallback === 'function') confirmCallback();
-        closeConfirm();
-      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => { if (typeof confirmCallback === 'function') confirmCallback(); closeConfirm(); });
 
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-      document.getElementById('viewAllLowStockBtn').addEventListener('click', () => {
-        document.getElementById('stockFilter').value = 'low';
-        switchTab('inventory');
-      });
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.getElementById('quickGoPosBtn').addEventListener('click', () => { switchTab('sales'); switchSalesSubTab('pos'); });
+      document.getElementById('subPosBtn').addEventListener('click', () => switchSalesSubTab('pos'));
+      document.getElementById('subHistoryBtn').addEventListener('click', () => switchSalesSubTab('history'));
+      document.getElementById('viewAllLowStockBtn').addEventListener('click', () => { document.getElementById('stockFilter').value = 'low'; switchTab('inventory'); });
       document.getElementById('viewAllLogsBtn').addEventListener('click', () => switchTab('logs'));
+
+      document.getElementById('posSearchInput').addEventListener('input', renderSales);
+      document.getElementById('billDiscount').addEventListener('input', renderCartTotals);
+      document.getElementById('billCashGiven').addEventListener('input', renderCartTotals);
+      document.getElementById('clearCartBtn').addEventListener('click', () => { cart = []; renderSales(); });
+      document.getElementById('completeSaleBtn').addEventListener('click', completeSale);
 
       ['searchInput', 'categoryFilter', 'stockFilter', 'sortSelect'].forEach(id => {
         document.getElementById(id).addEventListener('input', renderInventory);
         document.getElementById(id).addEventListener('change', renderInventory);
       });
       document.getElementById('clearFiltersBtn').addEventListener('click', () => {
-        document.getElementById('searchInput').value = '';
-        document.getElementById('categoryFilter').value = 'all';
-        document.getElementById('stockFilter').value = 'all';
-        renderInventory();
+        document.getElementById('searchInput').value = ''; document.getElementById('categoryFilter').value = 'all'; document.getElementById('stockFilter').value = 'all'; renderInventory();
       });
 
       document.getElementById('itemCost').addEventListener('input', updateMarginPreview);
@@ -1709,18 +1859,12 @@
           updatedAt: Date.now()
         };
         if (!data.name || !data.sku) return;
-
         if (editId) {
           const idx = items.findIndex(i => i.id === editId);
           if (idx !== -1) {
             const oldQty = items[idx].qty;
             items[idx] = { ...items[idx], ...data };
-            if (oldQty !== data.qty) {
-              const delta = data.qty - oldQty;
-              addLog(editId, data.name, delta >= 0 ? 'IN' : 'OUT', delta, d.noteEditQty);
-            } else {
-              addLog(editId, data.name, 'EDIT', 0, d.noteEdit);
-            }
+            addLog(editId, data.name, oldQty !== data.qty ? (data.qty >= oldQty ? 'IN' : 'OUT') : 'EDIT', data.qty - oldQty, oldQty !== data.qty ? d.noteEditQty : d.noteEdit);
             showToast(d.toastUpdated);
           }
         } else {
@@ -1729,51 +1873,42 @@
           addLog(newItem.id, newItem.name, 'IN', newItem.qty, d.noteNew);
           showToast(d.toastAdded);
         }
-        saveState(); closeItemModal(); renderAll();
+        saveState(); document.getElementById('itemModal').classList.add('hidden'); renderAll();
       });
 
       document.body.addEventListener('click', (e) => {
         const d = t();
-        const inc = e.target.closest('[data-inc]');
-        if (inc) { adjustStock(inc.dataset.inc, 1, d.noteQuickIn); return; }
-        const qAdd = e.target.closest('[data-quick-add]');
-        if (qAdd) { adjustStock(qAdd.dataset.quickAdd, 1, d.noteRestock); return; }
-        const dec = e.target.closest('[data-dec]');
-        if (dec) { adjustStock(dec.dataset.dec, -1, d.noteQuickOut); return; }
-        const det = e.target.closest('[data-detail]');
-        if (det) { openDetailModal(det.dataset.detail); return; }
-        const ed = e.target.closest('[data-edit]');
-        if (ed) {
-          const it = items.find(i => i.id === ed.dataset.edit);
-          if (it) openItemModal(it);
-          return;
-        }
+        const addC = e.target.closest('[data-add-cart]'); if (addC) { addToCart(addC.dataset.addCart); return; }
+        const cInc = e.target.closest('[data-cart-inc]'); if (cInc) { updateCartQty(cInc.dataset.cartInc, 1); return; }
+        const cDec = e.target.closest('[data-cart-dec]'); if (cDec) { updateCartQty(cDec.dataset.cartDec, -1); return; }
+        const vRec = e.target.closest('[data-view-receipt]'); if (vRec) { openReceiptModal(vRec.dataset.viewReceipt); return; }
+        const cSale = e.target.closest('[data-cancel-sale]'); if (cSale) { cancelSale(cSale.dataset.cancelSale); return; }
+        const inc = e.target.closest('[data-inc]'); if (inc) { adjustStock(inc.dataset.inc, 1, d.noteQuickIn); return; }
+        const qAdd = e.target.closest('[data-quick-add]'); if (qAdd) { adjustStock(qAdd.dataset.quickAdd, 1, d.noteRestock); return; }
+        const dec = e.target.closest('[data-dec]'); if (dec) { adjustStock(dec.dataset.dec, -1, d.noteQuickOut); return; }
+        const det = e.target.closest('[data-detail]'); if (det) { openDetailModal(det.dataset.detail); return; }
+        const ed = e.target.closest('[data-edit]'); if (ed) { const it = items.find(i => i.id === ed.dataset.edit); if (it) openItemModal(it); return; }
         const del = e.target.closest('[data-del]');
         if (del) {
-          const it = items.find(i => i.id === del.dataset.del);
-          if (!it) return;
+          const it = items.find(i => i.id === del.dataset.del); if (!it) return;
           openConfirm(d.confirmDelTitle, d.confirmDelMsg(it.name), () => {
-            items = items.filter(i => i.id !== it.id);
-            addLog(it.id, it.name, 'DEL', 0, d.noteDel);
-            saveState(); renderAll(); showToast(d.toastDeleted);
+            items = items.filter(i => i.id !== it.id); addLog(it.id, it.name, 'DEL', 0, d.noteDel); saveState(); renderAll(); showToast(d.toastDeleted);
           });
         }
       });
 
       document.getElementById('clearLogsBtn').addEventListener('click', () => {
-        const d = t();
-        openConfirm(d.confirmClearLogsTitle, d.confirmClearLogsMsg, () => {
-          logs = []; saveState(); renderAll(); showToast(d.toastLogsCleared);
-        });
+        openConfirm(t().confirmClearLogsTitle, t().confirmClearLogsMsg, () => { logs = []; saveState(); renderAll(); showToast(t().toastLogsCleared); });
       });
 
       document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+      document.getElementById('exportSalesCsvBtn').addEventListener('click', exportSalesCsv);
+      document.getElementById('exportSalesCsvTopBtn').addEventListener('click', exportSalesCsv);
       document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
       document.getElementById('printReportBtn').addEventListener('click', () => window.print());
 
       document.getElementById('importJsonInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+        const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
@@ -1781,26 +1916,22 @@
             if (!Array.isArray(parsed.items)) throw new Error('Invalid');
             items = parsed.items;
             logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+            sales = Array.isArray(parsed.sales) ? parsed.sales : [];
             saveState(); renderAll(); showToast(t().toastRestored);
           } catch (err) { showToast(t().toastInvalidJson); }
         };
-        reader.readAsText(file);
-        e.target.value = '';
+        reader.readAsText(file); e.target.value = '';
       });
 
       document.getElementById('restoreSampleBtn').addEventListener('click', () => {
-        const d = t();
-        openConfirm(d.confirmSampleTitle, d.confirmSampleMsg, () => {
-          items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
-          logs = JSON.parse(JSON.stringify(SAMPLE_LOGS));
-          saveState(); renderAll(); showToast(d.toastSampleLoaded);
+        openConfirm(t().confirmSampleTitle, t().confirmSampleMsg, () => {
+          items = JSON.parse(JSON.stringify(SAMPLE_ITEMS)); logs = JSON.parse(JSON.stringify(SAMPLE_LOGS)); sales = []; cart = []; saveState(); renderAll(); showToast(t().toastSampleLoaded);
         });
       });
 
       document.getElementById('clearAllDataBtn').addEventListener('click', () => {
-        const d = t();
-        openConfirm(d.confirmClearAllTitle, d.confirmClearAllMsg, () => {
-          items = []; logs = []; saveState(); renderAll(); showToast(d.toastAllCleared);
+        openConfirm(t().confirmClearAllTitle, t().confirmClearAllMsg, () => {
+          items = []; logs = []; sales = []; cart = []; saveState(); renderAll(); showToast(t().toastAllCleared);
         });
       });
 
