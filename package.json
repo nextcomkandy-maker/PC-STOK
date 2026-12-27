@@ -1,0 +1,29 @@
+{
+  "name": "pc-stock-manager",
+  "productName": "PC Stock Manager",
+  "version": "1.0.0",
+  "description": "100% Offline Bilingual (Sinhala/English) Computer Shop Inventory Manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "lk.pcshop.stockmanager",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
